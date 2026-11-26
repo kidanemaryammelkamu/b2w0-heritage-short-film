@@ -1,0 +1,25 @@
+# --- Secrets: NEVER commit ---
+.env
+.env.*
+!.env.example
+*.key
+kaggle.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Pipeline cache (hash manifests are rebuilt on demand) ---
+.cache/
+
+# --- Scratch / temp media ---
+outputs/tmp/
+*.part
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

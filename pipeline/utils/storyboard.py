@@ -1,0 +1,47 @@
+"""Load storyboard.json and validate it: JSON Schema first, then rules a schema can't express."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft202012Validator
+
+from .runlog import ROOT
+
+STORYBOARD = ROOT / "storyboard.json"
+SCHEMA = ROOT / "schema" / "storyboard.schema.json"
+
+
+class StoryboardError(ValueError):
+    pass
+
+
+def load_storyboard(path: Path = STORYBOARD) -> dict[str, Any]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    errors = sorted(Draft202012Validator(schema).iter_errors(data), key=lambda e: list(e.path))
+    problems = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors]
+
+    if not problems:  # semantic checks only make sense on a structurally valid file
+        ids = [s["id"] for s in data["shots"]]
+        if len(ids) != len(set(ids)):
+            problems.append("shots: shot ids must be unique")
+        total = sum(s["duration_s"] for s in data["shots"])
+        if not 60 <= total <= 90:
+            problems.append(f"shots: total duration {total:.1f}s must be 60-90s")
+        for cue in data["music"]["cues"]:
+            if cue["at_shot"] not in ids:
+                problems.append(f"music/cues: unknown shot '{cue['at_shot']}'")
+        for s in data["shots"]:
+            if s["motion"]["mode"] == "kenburns" and "kenburns" not in s["motion"]:
+                problems.append(f"shots/{s['id']}: kenburns mode needs a 'kenburns' block")
+
+    if problems:
+        raise StoryboardError("storyboard.json is invalid:\n  - " + "\n  - ".join(problems))
+    return data
+
+
+def full_keyframe_prompt(sb: dict[str, Any], shot: dict[str, Any]) -> str:
+    """The style block is appended to every prompt so the look never drifts."""
+    return f"{shot['keyframe']['prompt']}. {sb['style']['style_block']}"
