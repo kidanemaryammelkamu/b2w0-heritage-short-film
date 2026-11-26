@@ -1,0 +1,99 @@
+{
+  "reference": {
+    "key": "b2a1e881a6d0385c",
+    "outputs": [
+      "outputs/keyframes/reference.jpg"
+    ]
+  },
+  "s01": {
+    "key": "c10523a9bef66060",
+    "outputs": [
+      "outputs/keyframes/s01.jpg"
+    ],
+    "refs": []
+  },
+  "s02": {
+    "key": "a57ac13446d2cfa8",
+    "outputs": [
+      "outputs/keyframes/s02.jpg"
+    ],
+    "refs": []
+  },
+  "s03": {
+    "key": "6940ecc06aa0369d",
+    "outputs": [
+      "outputs/keyframes/s03.jpg"
+    ],
+    "refs": []
+  },
+  "s04": {
+    "key": "5e4daff8676705d7",
+    "outputs": [
+      "outputs/keyframes/s04.jpg"
+    ],
+    "refs": [
+      "reference"
+    ]
+  },
+  "s05": {
+    "key": "859afad31a7fc13c",
+    "outputs": [
+      "outputs/keyframes/s05.jpg"
+    ],
+    "refs": [
+      "reference"
+    ]
+  },
+  "s06": {
+    "key": "ec6e568797219c3e",
+    "outputs": [
+      "outputs/keyframes/s06.jpg"
+    ],
+    "refs": [
+      "reference"
+    ]
+  },
+  "s07": {
+    "key": "b2c733ddda481e62",
+    "outputs": [
+      "outputs/keyframes/s07.jpg"
+    ],
+    "refs": [
+      "reference"
+    ]
+  },
+  "s08": {
+    "key": "926f9ec05a1bfc0d",
+    "outputs": [
+      "outputs/keyframes/s08.jpg"
+    ],
+    "refs": [
+      "s03",
+      "reference"
+    ]
+  },
+  "s09": {
+    "key": "d9049afbd091541e",
+    "outputs": [
+      "outputs/keyframes/s09.jpg"
+    ],
+    "refs": []
+  },
+  "s10": {
+    "key": "d46903fd871334e3",
+    "outputs": [
+      "outputs/keyframes/s10.jpg"
+    ],
+    "refs": []
+  },
+  "s11": {
+    "key": "e6fa1b9292de1149",
+    "outputs": [
+      "outputs/keyframes/s11.jpg"
+    ],
+    "refs": [
+      "s03",
+      "reference"
+    ]
+  }
+}

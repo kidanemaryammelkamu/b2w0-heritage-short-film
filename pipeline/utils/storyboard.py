@@ -33,7 +33,10 @@ def load_storyboard(path: Path = STORYBOARD) -> dict[str, Any]:
         for cue in data["music"]["cues"]:
             if cue["at_shot"] not in ids:
                 problems.append(f"music/cues: unknown shot '{cue['at_shot']}'")
-        for s in data["shots"]:
+        for i, s in enumerate(data["shots"]):
+            for ref in s["keyframe"].get("refs", []):
+                if ref != "reference" and ref not in ids[:i]:
+                    problems.append(f"shots/{s['id']}: keyframe ref '{ref}' must be an earlier shot")
             if s["motion"]["mode"] == "kenburns" and "kenburns" not in s["motion"]:
                 problems.append(f"shots/{s['id']}: kenburns mode needs a 'kenburns' block")
             if data["meta"]["language"].startswith("am"):

@@ -58,3 +58,17 @@ Every entry: what broke, the evidence (lines in `runs.jsonl`, UTC timestamps), w
 - **What I tried:** shorter deadline (75 s; good calls take 5–8 s, so waiting longer only wasted time), then a model fallback chain in `pipeline/narration.py`: `gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` (Google lists Amharic for both).
 - **Result:** all 10 lines exist. s05, s06, s07, s09 came from Flash-Lite TTS (the model is recorded per line in `outputs/narration/manifest.json`). Risk: the same voice name (`Kore`) on two models may not sound identical, so it needs a listening check (see DESIGN.md). If it is audible, regenerate those 4 lines on Flash TTS later with `--only`, when the service is less loaded.
 - **Bug found on the way:** `radio_cut.py --fit` wrote `storyboard.json` *before* validating it, so an invalid duration (14.9 s > 14 s schema max) landed in the contract. Fixed: write to a temp file, validate, then atomically replace.
+
+## F-010 — FLUX.1 schnell on Cloudflare rejects `seed`; FLUX.2 klein accepts it but is not reproducible
+- **Evidence:** schnell: `400 AiError: Bad input: Additional or unevaluated properties '/seed' at '/' not allowed`. klein-4b, same prompt + seed 42 + size twice (`runs.jsonl` stage `probe`, items `klein_seed42_a/b`): different images (same layout, different background and border). Both kept in `outputs/probe/`.
+- **Consequence:** "fixed seed = same picture" does not hold on this endpoint, so a clean clone cannot bit-reproduce keyframes from the seed alone.
+- **Fix:** switched to `@cf/black-forest-labs/flux-2-klein-4b` (the brief's first choice, Apache 2.0, accepts reference images). The **committed images + `outputs/keyframes/manifest.json`** are the source of truth. The cache key covers prompt, seed, size, model and the bytes of every reference image, so a rerun regenerates nothing unless an input really changed.
+
+## F-011 — Golden reference came out with two heads
+- **Evidence:** first `reference` generation (kept as `outputs/probe/reference_v1_two_heads.jpg`): one body with two smiling cartoon faces.
+- **Fix:** prompt now says "a single … caterpillar with one head … naturalistic proportions", and the negative list gains "two heads, cartoon face". The second generation was clean and became the golden reference, **before** any shot was generated, so no keyframe inherited the defect.
+
+## F-012 — Cultural accuracy gaps in the image model (stelae, church, faces, tsenatsil)
+- **Evidence (first keyframe pass, kept in `outputs/probe/keyframes_v1/`):** s01 Aksum stelae covered in hieroglyph-like inscriptions (real ones carry carved false doors and windows); s02 Abba Gedeon's face clearly shown (breaks our no-faces rule); s09 a European stone chapel; s10 the tsenatsil drawn as a **chalice**.
+- **What I tried:** described the real objects instead of naming them (false doors, round thatched highland church, U-shaped brass frame with discs), and "seen from behind" for people. s01, s02 and s09 were fixed in one retry. s10 took 3 attempts: attempt 2 still showed a face in profile; attempt 3 put the objects in the foreground and the figure tiny and far away.
+- **Unresolved:** after 3 attempts the tsenatsil is still not a correct sistrum (it looks like a brass ladle with discs). The model appears not to know the instrument. Accepted under the 3-attempts-per-shot rule. The Ken Burns move frames the drum and manuscript. *Lesson: naming culture-specific objects fails; describing their shape works for common ones, not rare ones.*

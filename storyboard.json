@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 7,
   "meta": {
     "title": "The Seventh Climb",
     "logline": "A discouraged boy in ancient Aksum runs from his teacher Abba Gedeon, watches a caterpillar fall six times and succeed on the seventh, and returns to become Saint Yared, father of Ethiopia's sacred chant.",
@@ -10,9 +10,9 @@
     "target_duration_s": 80
   },
   "style": {
-    "style_block": "warm hand-painted illustration inspired by traditional Ethiopian manuscript painting, earthy ochre, deep red, indigo and soft gold, flat layered shapes, gentle grain texture, soft natural light, calm reverent mood, no text",
-    "negative": "text, letters, writing, watermark, signature, detailed human face, photorealism, modern clothing, extra limbs, blurry",
-    "reference_prompt": "character and style reference sheet: a small bright green caterpillar with tiny golden spots, shown climbing, falling and resting on rough brown tree bark; beside it the distant silhouette of a young boy in a simple white cotton gabi seen only from behind, and an elderly teacher in white robes and a white turban seen from a distance; a kebero drum and a brass tsenatsil sistrum; plain cream background",
+    "style_block": "warm hand-painted illustration inspired by traditional Ethiopian manuscript painting, earthy ochre, deep red, indigo and soft gold, flat layered shapes, gentle grain texture, soft natural light, calm reverent mood, main subject centered in the frame, no text, no letters",
+    "negative": "text, letters, writing, watermark, signature, detailed human face, photorealism, modern clothing, extra limbs, blurry, two heads, cartoon face, smiling face",
+    "reference_prompt": "a single small bright green caterpillar with one head and tiny golden spots along its body, naturalistic proportions, climbing straight up rough brown tree bark, seen from the side, centered, plain soft ochre background",
     "reference_seed": 7
   },
   "narration_voice": {
@@ -77,7 +77,7 @@
       "shot_size": "extreme_wide",
       "reason": "Establishes the place and era, ancient Aksum, and names Yared and his teacher so the audience is oriented in one breath.",
       "keyframe": {
-        "prompt": "dawn over the highlands of ancient Aksum, tall carved stone stelae rising from morning mist, a small stone church on a hill, wide valley",
+        "prompt": "dawn over the highlands of ancient Aksum, tall Aksumite granite stelae carved with false doors and windows and no inscriptions, rising from morning mist, a small Ethiopian stone church on a distant hill, wide valley",
         "seed": 1001
       },
       "motion": {
@@ -100,7 +100,7 @@
       "shot_size": "wide",
       "reason": "Shows the struggle and the flight without showing a face: teacher and pupil as distant silhouettes, then the boy turning away.",
       "keyframe": {
-        "prompt": "inside a simple stone church school, an elderly teacher in white robes and a white turban seen from a distance, and a young boy in a white cotton gabi seen from behind walking away toward the open doorway, head lowered, holding a rolled parchment",
+        "prompt": "inside a simple Ethiopian church school with stone walls and a thatched roof, an elderly Ethiopian teacher in a white shamma and white turban seen from behind and far away, a young Ethiopian boy in a white cotton gabi seen from behind walking out through the open doorway, head lowered, holding a rolled parchment, no faces visible",
         "seed": 1002
       },
       "motion": {
@@ -147,7 +147,10 @@
       "reason": "Introduces the true hero of the story, the caterpillar, at the base of the climb.",
       "keyframe": {
         "prompt": "close-up of a small bright green caterpillar with tiny golden spots at the base of rough brown tree bark, beginning to climb",
-        "seed": 1004
+        "seed": 1004,
+        "refs": [
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
@@ -170,7 +173,10 @@
       "reason": "The first fall: the moment the audience recognises their own failure.",
       "keyframe": {
         "prompt": "extreme close-up of a small bright green caterpillar with tiny golden spots falling from rough brown bark onto dry leaves on the ground",
-        "seed": 1005
+        "seed": 1005,
+        "refs": [
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
@@ -193,7 +199,10 @@
       "reason": "Compresses repeated failure into one shot so the count builds tension toward six.",
       "keyframe": {
         "prompt": "a small bright green caterpillar with tiny golden spots halfway up rough brown bark, dew drops, the light shifting from afternoon gold toward evening",
-        "seed": 1006
+        "seed": 1006,
+        "refs": [
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
@@ -216,7 +225,10 @@
       "reason": "The seventh try succeeds: the emotional peak and the line the film is named after.",
       "keyframe": {
         "prompt": "low angle close-up of a small bright green caterpillar with tiny golden spots reaching the top branch of a great tree, glowing golden sunset light behind it",
-        "seed": 1007
+        "seed": 1007,
+        "refs": [
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
@@ -239,7 +251,11 @@
       "reason": "Makes the lesson explicit, as User Test #1 asked: Yared understands what the caterpillar has just taught him.",
       "keyframe": {
         "prompt": "the silhouette of a young boy in a white gabi seen from behind, sitting at the roots of the great sycamore fig tree and looking up at a tiny green caterpillar on the highest branch, warm sunset light",
-        "seed": 1011
+        "seed": 1011,
+        "refs": [
+          "s03",
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
@@ -261,7 +277,7 @@
       "shot_size": "wide",
       "reason": "Yared's decision: the lesson passes from the caterpillar to the boy, who returns to his teacher, still without a face.",
       "keyframe": {
-        "prompt": "golden evening light, a young boy in a white gabi seen from behind walking up a path toward a distant stone church, where an elderly teacher in white robes and a white turban waits small in the doorway",
+        "prompt": "golden evening light, a young Ethiopian boy in a white gabi seen from behind walking up a dirt path toward a round Ethiopian highland church with a thatched conical roof, where the small distant figure of an elderly teacher in white robes waits in the doorway",
         "seed": 1008
       },
       "motion": {
@@ -284,7 +300,7 @@
       "shot_size": "insert",
       "reason": "Pays off the story, as User Test #1 asked: he becomes a strong student and then the composer of Zema, shown through sacred objects and a distant figure, never a face.",
       "keyframe": {
-        "prompt": "inside a candlelit stone church, a young man in white robes seen from behind and far away, studying an illuminated parchment manuscript, a kebero drum, a brass tsenatsil sistrum and a wooden prayer staff on a woven mat in the foreground",
+        "prompt": "still life close-up on a woven mat inside a candlelit Ethiopian Orthodox church: a large kebero drum, an open illuminated parchment manuscript, a brass tsenatsil sistrum with small metal discs, and a wooden prayer staff; far in the dark background, a tiny figure in a white shamma with his back to the viewer",
         "seed": 1009
       },
       "motion": {
@@ -308,7 +324,11 @@
       "reason": "Closes the motif and gives the audience the takeaway testers asked for, then leaves room for the Zema-inspired theme to rise.",
       "keyframe": {
         "prompt": "the same huge ancient sycamore fig tree on a hillside at dusk, a tiny green caterpillar resting on the highest branch, first stars appearing",
-        "seed": 1010
+        "seed": 1010,
+        "refs": [
+          "s03",
+          "reference"
+        ]
       },
       "motion": {
         "mode": "kenburns",
