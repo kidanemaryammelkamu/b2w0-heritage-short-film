@@ -82,7 +82,7 @@ def main() -> None:
             out.write_bytes(base64.b64decode(resp.output_audio.data))
             cache.record(sid, key, [out], seconds=round(wav_seconds(out), 2), model=used)
             print(f"  {sid}: generated with {used} ({wav_seconds(out):.1f}s)")
-        secs = wav_seconds(out)
+        secs = wav_seconds(out) / sb["narration_voice"].get("tempo", 1.0)  # as heard after atempo
         timing[sid] = {"duration_s": round(secs, 2), "shot_s": shot["duration_s"]}
         if secs + LEAD_IN_S + TAIL_S > shot["duration_s"]:
             need = secs + LEAD_IN_S + TAIL_S

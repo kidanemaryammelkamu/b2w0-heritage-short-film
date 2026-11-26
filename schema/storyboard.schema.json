@@ -243,6 +243,13 @@
               }
             }
           }
+        },
+        "use": {
+          "enum": [
+            "chosen_candidate",
+            "drone"
+          ],
+          "description": "chosen_candidate = outputs/music/candidate_seed<chosen_seed>; drone = minimal synthesised D/A drone (director's choice)"
         }
       }
     },

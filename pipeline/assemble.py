@@ -124,7 +124,13 @@ def build_audio(sb, rows, total: float, tempo: float) -> dict:
     inputs = []
     for r in voiced:
         inputs += ["-i", str(r["wav"])]
-    if SCORE.exists():
+    use = sb["music"].get("use", "chosen_candidate")
+    if use == "drone":  # director's choice after rejecting all score candidates (EXPERIMENTS.md E-08)
+        drone = ("aevalsrc='(0.10*sin(2*PI*73.42*t)+0.07*sin(2*PI*110*t)+0.05*sin(2*PI*146.83*t)"
+                 f"+0.03*sin(2*PI*174.61*t))*(0.8+0.2*sin(2*PI*0.08*t))':s=48000:d={total}")
+        inputs += ["-f", "lavfi", "-i", drone]
+        score_src = "minimal D/A drone (music.use = drone)"
+    elif SCORE.exists():
         inputs += ["-i", str(SCORE)]
         score_src = "outputs/music/score.mp3"
     else:
