@@ -6,6 +6,8 @@ The film is generated end to end from one file, [`storyboard.json`](storyboard.j
 
 Built for the 10 Academy B2W0 challenge "AI-Content Generation: The Heritage Short".
 
+**Watch:** [YouTube Short (9:16)](https://youtube.com/shorts/euvqHUZL2rc) · [YouTube (16:9)](https://youtu.be/bvdS0DWTi7w) · MP4s: [9:16](https://github.com/kidanemaryammelkamu/b2w0-heritage-short-film/raw/main/outputs/final/the_seventh_climb_9x16.mp4), [16:9](https://github.com/kidanemaryammelkamu/b2w0-heritage-short-film/raw/main/outputs/final/the_seventh_climb_16x9.mp4)
+
 | | |
 |---|---|
 | Length | 80.2 s, exported 9:16 (1080×1920) and 16:9 (1920×1080) |
