@@ -1,0 +1,85 @@
+{
+  "total_s": 99.9,
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "planned_s": 6,
+      "actual_s": 10.4,
+      "speech_s": 9.45,
+      "subtitle": "Long ago in Aksum, a boy named Yared studied under his uncle and teacher, Abba Gedeon."
+    },
+    {
+      "id": "s02",
+      "start": 10.4,
+      "planned_s": 8,
+      "actual_s": 9.6,
+      "speech_s": 8.62,
+      "subtitle": "Day after day the lessons would not stay with him. Ashamed, Yared ran away."
+    },
+    {
+      "id": "s03",
+      "start": 20.0,
+      "planned_s": 7,
+      "actual_s": 7,
+      "speech_s": 5.9,
+      "subtitle": "Tired and discouraged, he sat down to rest beneath a great tree."
+    },
+    {
+      "id": "s04",
+      "start": 27.0,
+      "planned_s": 7,
+      "actual_s": 7,
+      "speech_s": 5.36,
+      "subtitle": "There he noticed a small caterpillar, climbing the trunk."
+    },
+    {
+      "id": "s05",
+      "start": 34.0,
+      "planned_s": 7,
+      "actual_s": 7.8,
+      "speech_s": 6.85,
+      "subtitle": "It fell. It climbed again. And it fell again."
+    },
+    {
+      "id": "s06",
+      "start": 41.8,
+      "planned_s": 8,
+      "actual_s": 13.0,
+      "speech_s": 11.99,
+      "subtitle": "Three times. Four. Five. Six times it fell, and six times it began again."
+    },
+    {
+      "id": "s07",
+      "start": 54.8,
+      "planned_s": 7,
+      "actual_s": 7,
+      "speech_s": 5.2,
+      "subtitle": "On the seventh try, it reached the top."
+    },
+    {
+      "id": "s08",
+      "start": 61.8,
+      "planned_s": 8,
+      "actual_s": 8,
+      "speech_s": 6.8,
+      "subtitle": "Yared stood up and went back to Abba Gedeon, ready to begin again."
+    },
+    {
+      "id": "s09",
+      "start": 69.8,
+      "planned_s": 9,
+      "actual_s": 12.2,
+      "speech_s": 11.15,
+      "subtitle": "In time, he gave Ethiopia its sacred chant, Zema, in three modes: Ge'ez, Ezel and Araray."
+    },
+    {
+      "id": "s10",
+      "start": 82.0,
+      "planned_s": 9,
+      "actual_s": 14.9,
+      "speech_s": 10.9,
+      "subtitle": "Since the sixth century, his Zema is chanted tirelessly to this day. When you fall, remember the seventh try."
+    }
+  ]
+}

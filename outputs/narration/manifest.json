@@ -1,0 +1,72 @@
+{
+  "s01": {
+    "key": "444566280afecc20",
+    "outputs": [
+      "outputs/narration/s01.wav"
+    ],
+    "seconds": 9.45
+  },
+  "s02": {
+    "key": "1f5721aca92673b0",
+    "outputs": [
+      "outputs/narration/s02.wav"
+    ],
+    "seconds": 8.62
+  },
+  "s03": {
+    "key": "6aef8867c22bfb37",
+    "outputs": [
+      "outputs/narration/s03.wav"
+    ],
+    "seconds": 5.9
+  },
+  "s04": {
+    "key": "e699f9c161ab0dbe",
+    "outputs": [
+      "outputs/narration/s04.wav"
+    ],
+    "seconds": 5.36
+  },
+  "s05": {
+    "key": "f4a2299edcfbfb68",
+    "outputs": [
+      "outputs/narration/s05.wav"
+    ],
+    "seconds": 6.85
+  },
+  "s06": {
+    "key": "4d995e4da5a424b2",
+    "outputs": [
+      "outputs/narration/s06.wav"
+    ],
+    "seconds": 11.99
+  },
+  "s07": {
+    "key": "895379f004bdab32",
+    "outputs": [
+      "outputs/narration/s07.wav"
+    ],
+    "seconds": 5.2
+  },
+  "s08": {
+    "key": "39acab126ef4135b",
+    "outputs": [
+      "outputs/narration/s08.wav"
+    ],
+    "seconds": 6.8
+  },
+  "s09": {
+    "key": "dc7d3ab8e9601ccf",
+    "outputs": [
+      "outputs/narration/s09.wav"
+    ],
+    "seconds": 11.15
+  },
+  "s10": {
+    "key": "b8282ae525da4af7",
+    "outputs": [
+      "outputs/narration/s10.wav"
+    ],
+    "seconds": 10.9
+  }
+}

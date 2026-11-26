@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import threading
 import time
 from typing import Any, Callable, TypeVar
 
@@ -12,6 +13,34 @@ T = TypeVar("T")
 
 class PermanentError(Exception):
     """Raise inside a call to stop retrying (e.g. bad API key, invalid prompt)."""
+
+
+class DeadlineExceeded(TimeoutError):
+    pass
+
+
+def _with_deadline(fn: Callable[[], T], timeout_s: float | None) -> T:
+    """Hard wall-clock deadline that works for any SDK, even ones that ignore their own
+    timeout setting (the Gemini Interactions API hung 9+ min, FAILURES.md F-007).
+    The stuck worker thread is abandoned (daemon), and the retry loop moves on."""
+    if not timeout_s:
+        return fn()
+    box: dict[str, Any] = {}
+
+    def run() -> None:
+        try:
+            box["value"] = fn()
+        except BaseException as exc:  # noqa: BLE001 - re-raised in the caller thread
+            box["error"] = exc
+
+    worker = threading.Thread(target=run, daemon=True)
+    worker.start()
+    worker.join(timeout_s)
+    if worker.is_alive():
+        raise DeadlineExceeded(f"no response after {timeout_s:.0f}s")
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
 
 
 def call_model(
@@ -27,6 +56,7 @@ def call_model(
     base_delay_s: float = 2.0,
     output: str | None = None,
     cost_usd_list_equiv: float | None = None,
+    timeout_s: float | None = 120.0,
 ) -> T:
     """Run `fn` up to `attempts` times with exponential backoff (2s, 4s, 8s... + jitter).
 
@@ -37,7 +67,7 @@ def call_model(
     for attempt in range(1, attempts + 1):
         with Timer() as t:
             try:
-                result = fn()
+                result = _with_deadline(fn, timeout_s)
                 ok = True
             except PermanentError as exc:
                 ok, last_exc = False, exc

@@ -32,4 +32,10 @@ Every entry: what broke, the evidence (lines in `runs.jsonl`, UTC timestamps), w
 - **Evidence:** `runs.jsonl` 10:26:40Z–10:29:09Z: `gemini-3.8-flash` 503 four times (first attempt 31.8 s before failing), `gemini-3.7-flash` and `gemini-3.5-flash` 503, `gemini-2.5-flash` `404 no longer available`.
 - **What I tried:** a probe across the Lite models and Gemma.
 - **Result:** `gemini-3.5-flash-lite` OK (1.7 s, then 1.2 s and 0.97 s), `gemini-3.1-flash-lite` OK (2.9 s), `gemma-4-31b-it` OK but slow (33.6 s).
-- **Decision:** text stage defaults to `gemini-3.5-flash-lite` (set in `.env`, so it is swappable without code changes). Translation of a short Amharic line was correct on first try. TODO: add a model fallback chain to the script stage so a 503 on one model falls through to the next instead of failing.
+- **Decision (fallback chain now implemented in `pipeline/script.py`):** text stage defaults to `gemini-3.5-flash-lite` (set in `.env`, so it is swappable without code changes). Translation of a short Amharic line was correct on first try; a 503 on one model now falls through to the next.
+
+## F-006 — Amharic translation contained an invisible foreign letter and read-aloud brackets
+- **Stage:** script (`gemini-3.5-flash-lite`, one batched call for s01–s09, see `runs.jsonl` stage `script`)
+- **Symptom:** s01 came back as `ከಅባ ጌዴዎን`: the second character is **Kannada `ಅ` (U+0C85)**, visually almost identical to Ge'ez `አ`. s04 contained `ተባይ (ትል)`, whose brackets a TTS model would read aloud, and `ተባይ` means "pest", not caterpillar.
+- **Why it matters:** neither problem is visible in a quick read; the Kannada letter would only surface as a mispronounced name in the final audio, after TTS quota was spent.
+- **Fix:** added `foreign_letters()` to `pipeline/utils/storyboard.py`. Validation now rejects any narration in an `am` storyboard containing letters outside the Ethiopic Unicode blocks, or brackets. It flagged exactly s01 and s04 on the first run. Wording was then corrected by a native speaker (see DESIGN.md) before any narration was generated.

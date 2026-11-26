@@ -36,10 +36,24 @@ def load_storyboard(path: Path = STORYBOARD) -> dict[str, Any]:
         for s in data["shots"]:
             if s["motion"]["mode"] == "kenburns" and "kenburns" not in s["motion"]:
                 problems.append(f"shots/{s['id']}: kenburns mode needs a 'kenburns' block")
+            if data["meta"]["language"].startswith("am"):
+                bad = foreign_letters(s["narration"]["text"])
+                if bad:
+                    problems.append(f"shots/{s['id']}: narration contains non-Ge'ez characters or brackets "
+                                    f"{bad} (TTS would mispronounce or read them aloud)")
 
     if problems:
         raise StoryboardError("storyboard.json is invalid:\n  - " + "\n  - ".join(problems))
     return data
+
+
+def foreign_letters(text: str) -> list[str]:
+    """Letters outside the Ethiopic blocks, plus brackets. Caught a Kannada 'ಅ' inside an Amharic word (F-006)."""
+    def ok(ch: str) -> bool:
+        cp = ord(ch)
+        return (0x1200 <= cp <= 0x139F or 0x2D80 <= cp <= 0x2DDF or 0xAB00 <= cp <= 0xAB2F
+                or ch.isspace() or ch.isdigit() or ch in "።፣፤፥፦፧፨.,!?'-–—\"«»“”")
+    return sorted({f"{ch} (U+{ord(ch):04X})" for ch in text if not ok(ch)})
 
 
 def full_keyframe_prompt(sb: dict[str, Any], shot: dict[str, Any]) -> str:

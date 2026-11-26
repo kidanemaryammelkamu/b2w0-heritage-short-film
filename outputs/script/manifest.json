@@ -1,0 +1,9 @@
+{
+  "translation": {
+    "key": "199e6d07461f5b6f",
+    "model": "gemini-3.5-flash-lite",
+    "outputs": [
+      "outputs/script/translation.json"
+    ]
+  }
+}
