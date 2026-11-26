@@ -34,11 +34,13 @@
 | v2 | s10 Amharic written by hand (by the director, a native speaker): *ከስድስተኛው ክፍለ ዘመን ጀምሮ ዛሬም ሳይሰለች ይዜማል። እናንተም ስትወድቁ፣ ሰባተኛውን ሙከራ አስታውሱ።* | Machine translation of "fifteen centuries later…" was literal; the director preferred anchoring in the 6th century and "without tiring" |
 | v3 | Native-speaker corrections to the Gemini translation of s01, s04, s06, s07, s09 (provenance recorded as `gemini+human_edit`) | s01 contained an invisible Kannada letter, s04 said "pest (worm)" with brackets, s09 said "three ways" instead of "three modes" (FAILURES.md F-006) |
 
+| v4 | Director listened to the first radio cut (99.9 s, over the limit) and rewrote s01, s02, s04–s07 and s09 in shorter, more natural Amharic. The caterpillar sequence became one flowing paragraph split across four shots; s09 dropped the list of the three modes for "ዘመን ተሻጋሪ ዜማ" (a Zema that crosses the ages). Shot durations are now fitted to the measured narration (`radio_cut.py --fit`). | Speech fell from 82.2 s to 62.4 s; the cut fell from 99.9 s to **78.3 s**. The director judged the voice consistent across the two TTS models (FAILURES.md F-009). |
+
 ## User Test #1: the radio cut
 
 **Prototype:** `outputs/radio_cut/radio_cut.mp4`: Amharic narration over a placeholder drone on a black screen, with English subtitles. Built by `python -m pipeline.radio_cut`.
 
-**Measured before testing:** narration at the natural TTS pace is 82.2 s, and the cut is **99.9 s, about 10 s over the 90 s limit**. Shots s01, s02, s05, s06, s09 and s10 had to be stretched to fit their lines. The test is designed partly to find out *what to cut*.
+**Measured before testing:** the first internal cut (v3) was 99.9 s, over the limit, so the director tightened the Amharic first (v4, above). The version sent to testers is **78.3 s**, -15.4 LUFS.
 
 **Questions asked (same for every tester):**
 1. In one sentence, what is this story about?
