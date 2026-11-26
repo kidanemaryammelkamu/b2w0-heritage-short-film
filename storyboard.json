@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "meta": {
+    "title": "The Seventh Climb",
+    "logline": "A discouraged boy in ancient Aksum runs from his teacher Abba Gedeon, watches a caterpillar fall six times and succeed on the seventh, and returns to become Saint Yared, father of Ethiopia's sacred chant.",
+    "language": "am-ET",
+    "subtitle_language": "en",
+    "audience": "Young Ethiopians aged 16-30, at home and in the diaspora, watching on a phone, who know Saint Yared's name but not this story, and who are struggling with their own studies or work.",
+    "intent": "At the end they should feel that failing many times is part of mastery, not proof of weakness, and carry one line with them: remember the seventh try.",
+    "target_duration_s": 76
+  },
+  "style": {
+    "style_block": "warm hand-painted illustration inspired by traditional Ethiopian manuscript painting, earthy ochre, deep red, indigo and soft gold, flat layered shapes, gentle grain texture, soft natural light, calm reverent mood, no text",
+    "negative": "text, letters, writing, watermark, signature, detailed human face, photorealism, modern clothing, extra limbs, blurry",
+    "reference_prompt": "character and style reference sheet: a small bright green caterpillar with tiny golden spots, shown climbing, falling and resting on rough brown tree bark; beside it the distant silhouette of a young boy in a simple white cotton gabi seen only from behind, and an elderly teacher in white robes and a white turban seen from a distance; a kebero drum and a brass tsenatsil sistrum; plain cream background",
+    "reference_seed": 7
+  },
+  "narration_voice": {
+    "voice": "Kore",
+    "style_instruction": "calm, warm, unhurried storyteller, gentle pauses, reverent"
+  },
+  "music": {
+    "caption": "sparse meditative instrumental inspired by Ethiopian Orthodox liturgical music, soft kebero drum pulse, gentle bowed masenqo, distant breathy washint flute, warm ambient drone, slowly rising, no vocals",
+    "bpm": 68,
+    "key": "D minor",
+    "instrumental": true,
+    "candidates": 3,
+    "seeds": [11, 22, 33],
+    "chosen_seed": null,
+    "outro": {
+      "enabled": false,
+      "caption": "reverent wordless low male voices humming a slow modal chant-like line over a soft kebero pulse and drone, no words, meditative, fading",
+      "duration_s": 8
+    },
+    "cues": [
+      {"at_shot": "s01", "action": "start", "note": "drone and distant flute only, establishing stillness"},
+      {"at_shot": "s05", "action": "soften", "note": "pull back to near-silence on the falls so the struggle is felt"},
+      {"at_shot": "s07", "action": "swell", "note": "the seventh climb succeeds; drum enters"},
+      {"at_shot": "s09", "action": "build", "note": "Zema is born; music fullest but still ducked under the voice"},
+      {"at_shot": "s10", "action": "swell", "note": "after the last line the duck releases and the Zema-inspired theme rises to full level through the end card, then fades"}
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "duration_s": 6,
+      "shot_size": "extreme_wide",
+      "reason": "Establishes the place and era, ancient Aksum, and names Yared and his teacher so the audience is oriented in one breath.",
+      "keyframe": {"prompt": "dawn over the highlands of ancient Aksum, tall carved stone stelae rising from morning mist, a small stone church on a hill, wide valley", "seed": 1001},
+      "motion": {"mode": "kenburns", "prompt": "slow push in, mist drifting", "kenburns": {"direction": "zoom_in", "strength": 0.12}},
+      "narration": {"text": "", "subtitle_en": "Long ago in Aksum, a boy named Yared studied under his uncle and teacher, Abba Gedeon."}
+    },
+    {
+      "id": "s02",
+      "duration_s": 8,
+      "shot_size": "wide",
+      "reason": "Shows the struggle and the flight without showing a face: teacher and pupil as distant silhouettes, then the boy turning away.",
+      "keyframe": {"prompt": "inside a simple stone church school, an elderly teacher in white robes and a white turban seen from a distance, and a young boy in a white cotton gabi seen from behind walking away toward the open doorway, head lowered, holding a rolled parchment", "seed": 1002},
+      "motion": {"mode": "kenburns", "prompt": "camera holds still, slight drift right", "kenburns": {"direction": "pan_right", "strength": 0.08}},
+      "narration": {"text": "", "subtitle_en": "Day after day the lessons would not stay with him. Ashamed, Yared ran away."}
+    },
+    {
+      "id": "s03",
+      "duration_s": 7,
+      "shot_size": "wide",
+      "reason": "Introduces the great tree, the stage for the whole turning point.",
+      "keyframe": {"prompt": "a huge ancient sycamore fig tree alone on a quiet hillside, a small boy in a white gabi sitting at its roots seen from behind, late afternoon light", "seed": 1003},
+      "motion": {"mode": "kenburns", "prompt": "slow tilt up the trunk", "kenburns": {"direction": "pan_up", "strength": 0.12}},
+      "narration": {"text": "", "subtitle_en": "Tired and discouraged, he sat down to rest beneath a great tree."}
+    },
+    {
+      "id": "s04",
+      "duration_s": 7,
+      "shot_size": "close",
+      "reason": "Introduces the true hero of the story, the caterpillar, at the base of the climb.",
+      "keyframe": {"prompt": "close-up of a small bright green caterpillar with tiny golden spots at the base of rough brown tree bark, beginning to climb", "seed": 1004},
+      "motion": {"mode": "kenburns", "prompt": "slow push in on the caterpillar", "kenburns": {"direction": "zoom_in", "strength": 0.15}},
+      "narration": {"text": "", "subtitle_en": "There he noticed a small caterpillar, climbing the trunk."}
+    },
+    {
+      "id": "s05",
+      "duration_s": 7,
+      "shot_size": "extreme_close",
+      "reason": "The first fall: the moment the audience recognises their own failure.",
+      "keyframe": {"prompt": "extreme close-up of a small bright green caterpillar with tiny golden spots falling from rough brown bark onto dry leaves on the ground", "seed": 1005},
+      "motion": {"mode": "kenburns", "prompt": "slow tilt down following the fall", "kenburns": {"direction": "pan_down", "strength": 0.12}},
+      "narration": {"text": "", "subtitle_en": "It fell. It climbed again. And it fell again."}
+    },
+    {
+      "id": "s06",
+      "duration_s": 8,
+      "shot_size": "close",
+      "reason": "Compresses repeated failure into one shot so the count builds tension toward six.",
+      "keyframe": {"prompt": "a small bright green caterpillar with tiny golden spots halfway up rough brown bark, dew drops, the light shifting from afternoon gold toward evening", "seed": 1006},
+      "motion": {"mode": "kenburns", "prompt": "slow pull back", "kenburns": {"direction": "zoom_out", "strength": 0.12}},
+      "narration": {"text": "", "subtitle_en": "Three times. Four. Five. Six times it fell, and six times it began again."}
+    },
+    {
+      "id": "s07",
+      "duration_s": 7,
+      "shot_size": "close",
+      "reason": "The seventh try succeeds: the emotional peak and the line the film is named after.",
+      "keyframe": {"prompt": "low angle close-up of a small bright green caterpillar with tiny golden spots reaching the top branch of a great tree, glowing golden sunset light behind it", "seed": 1007},
+      "motion": {"mode": "kenburns", "prompt": "slow tilt up to the branch", "kenburns": {"direction": "pan_up", "strength": 0.15}},
+      "narration": {"text": "", "subtitle_en": "On the seventh try, it reached the top."}
+    },
+    {
+      "id": "s08",
+      "duration_s": 8,
+      "shot_size": "wide",
+      "reason": "Yared's decision: the lesson passes from the caterpillar to the boy, who returns to his teacher, still without a face.",
+      "keyframe": {"prompt": "golden evening light, a young boy in a white gabi seen from behind walking up a path toward a distant stone church, where an elderly teacher in white robes and a white turban waits small in the doorway", "seed": 1008},
+      "motion": {"mode": "kenburns", "prompt": "slow push in following him", "kenburns": {"direction": "zoom_in", "strength": 0.1}},
+      "narration": {"text": "", "subtitle_en": "Yared stood up and went back to Abba Gedeon, ready to begin again."}
+    },
+    {
+      "id": "s09",
+      "duration_s": 9,
+      "shot_size": "insert",
+      "reason": "Pays off the story: his persistence becomes Zema and its three modes, shown through sacred objects rather than a face.",
+      "keyframe": {"prompt": "an old illuminated parchment manuscript with decorative borders, a kebero drum, a brass tsenatsil sistrum and a wooden prayer staff on a woven mat, candlelight inside a stone church", "seed": 1009},
+      "motion": {"mode": "kenburns", "prompt": "slow pan across the instruments", "kenburns": {"direction": "pan_left", "strength": 0.12}},
+      "narration": {"text": "", "subtitle_en": "In time, he gave Ethiopia its sacred chant, Zema, in three modes: Ge'ez, Ezel and Araray."}
+    },
+    {
+      "id": "s10",
+      "duration_s": 9,
+      "shot_size": "wide",
+      "reason": "Closes the motif, speaks directly to the viewer, then leaves about four seconds of silence for the Zema-inspired theme to rise.",
+      "keyframe": {"prompt": "the same huge ancient sycamore fig tree on a hillside at dusk, a tiny green caterpillar resting on the highest branch, first stars appearing", "seed": 1010},
+      "motion": {"mode": "kenburns", "prompt": "slow pull back to reveal the whole tree", "kenburns": {"direction": "zoom_out", "strength": 0.15}},
+      "narration": {
+        "text": "ከአሥራ አምስት መቶ ዓመታት በኋላም ዜማው ዛሬም ድረስ ይዜማል። እናንተም ስትወድቁ፣ ሰባተኛውን ሙከራ አስታውሱ።",
+        "source": "human",
+        "subtitle_en": "Fifteen centuries later, his Zema is still chanted. When you fall, remember the seventh try."
+      }
+    }
+  ],
+  "end_card": {
+    "duration_s": 3,
+    "lines": [
+      "The Seventh Climb",
+      "Made with AI: images, music and Amharic narration generated by AI models.",
+      "Based on the traditional story of Saint Yared."
+    ]
+  }
+}
