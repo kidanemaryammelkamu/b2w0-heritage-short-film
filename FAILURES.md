@@ -39,3 +39,15 @@ Every entry: what broke, the evidence (lines in `runs.jsonl`, UTC timestamps), w
 - **Symptom:** s01 came back as `ከಅባ ጌዴዎን`: the second character is **Kannada `ಅ` (U+0C85)**, visually almost identical to Ge'ez `አ`. s04 contained `ተባይ (ትል)`, whose brackets a TTS model would read aloud, and `ተባይ` means "pest", not caterpillar.
 - **Why it matters:** neither problem is visible in a quick read; the Kannada letter would only surface as a mispronounced name in the final audio, after TTS quota was spent.
 - **Fix:** added `foreign_letters()` to `pipeline/utils/storyboard.py`. Validation now rejects any narration in an `am` storyboard containing letters outside the Ethiopic Unicode blocks, or brackets. It flagged exactly s01 and s04 on the first run. Wording was then corrected by a native speaker (see DESIGN.md) before any narration was generated.
+
+## F-007 — Gemini Interactions API ignored the client timeout and hung for 9+ minutes
+- **Stage:** narration, s10 (`gemini-3.8-flash-tts`)
+- **Evidence:** s01–s09 succeeded 11:39–11:41Z (latency 4.6–8.0 s, except s07 at 55.3 s). The s10 request started after 11:41:13Z and had not returned at 11:50:05Z. No log line, because the call never ended.
+- **Cause:** the `HttpOptions(timeout=90_000)` that fixed F-002 applies to `generate_content`, but the new `interactions.create` path did not honour it.
+- **Fix:** a provider-independent hard deadline in `call_model` (`pipeline/utils/retry.py`, default 120 s). The call runs in a worker thread; if it misses the deadline, a `DeadlineExceeded` is raised, logged, and retried.
+- **Result:** rerun at ~11:51Z: s01–s09 were **cache hits** (0 calls), and only s10 was generated (10.9 s of audio). That is also the first real proof that the input-hash cache regenerates only what changed.
+
+## F-008 — Amharic narration is ~25% longer than the plan; radio cut is 99.9 s
+- **Measured:** 82.2 s of speech in total (s06 alone is 12.0 s for a planned 8 s shot). Fitting every line to its shot makes the cut 99.9 s, over the 90 s ceiling.
+- **Cause:** shot durations were planned from the English text. Amharic lines were longer, and the "calm, unhurried" style instruction slows delivery.
+- **Status:** open. Resolution is driven by User Test #1 (which parts drag) plus a tempo/trim experiment. See DESIGN.md and EXPERIMENTS.md.
