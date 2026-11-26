@@ -51,3 +51,10 @@ Every entry: what broke, the evidence (lines in `runs.jsonl`, UTC timestamps), w
 - **Measured:** 82.2 s of speech in total (s06 alone is 12.0 s for a planned 8 s shot). Fitting every line to its shot makes the cut 99.9 s, over the 90 s ceiling.
 - **Cause:** shot durations were planned from the English text. Amharic lines were longer, and the "calm, unhurried" style instruction slows delivery.
 - **Status:** open. Resolution is driven by User Test #1 (which parts drag) plus a tempo/trim experiment. See DESIGN.md and EXPERIMENTS.md.
+
+## F-009 — Gemini TTS timeouts on most calls; fell back to Flash-Lite TTS for 4 lines
+- **Stage:** narration after storyboard v4 (7 changed lines)
+- **Evidence:** `runs.jsonl` stage `narration`: s04 missed the 120 s deadline 4 times in a row (run aborted), then on the rerun 2 more times before succeeding. s05, s06, s07 and s09 each missed the 75 s deadline twice on `gemini-3.8-flash-tts`.
+- **What I tried:** shorter deadline (75 s; good calls take 5–8 s, so waiting longer only wasted time), then a model fallback chain in `pipeline/narration.py`: `gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` (Google lists Amharic for both).
+- **Result:** all 10 lines exist. s05, s06, s07, s09 came from Flash-Lite TTS (the model is recorded per line in `outputs/narration/manifest.json`). Risk: the same voice name (`Kore`) on two models may not sound identical, so it needs a listening check (see DESIGN.md). If it is audible, regenerate those 4 lines on Flash TTS later with `--only`, when the service is less loaded.
+- **Bug found on the way:** `radio_cut.py --fit` wrote `storyboard.json` *before* validating it, so an invalid duration (14.9 s > 14 s schema max) landed in the contract. Fixed: write to a temp file, validate, then atomically replace.

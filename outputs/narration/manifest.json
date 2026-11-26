@@ -1,17 +1,17 @@
 {
   "s01": {
-    "key": "444566280afecc20",
+    "key": "8a9a49275dc114f3",
     "outputs": [
       "outputs/narration/s01.wav"
     ],
-    "seconds": 9.45
+    "seconds": 7.43
   },
   "s02": {
-    "key": "1f5721aca92673b0",
+    "key": "4201b91aa3ff1290",
     "outputs": [
       "outputs/narration/s02.wav"
     ],
-    "seconds": 8.62
+    "seconds": 7.2
   },
   "s03": {
     "key": "6aef8867c22bfb37",
@@ -21,32 +21,36 @@
     "seconds": 5.9
   },
   "s04": {
-    "key": "e699f9c161ab0dbe",
+    "key": "0d8a275d0bb50914",
+    "model": "gemini-3.8-flash-tts",
     "outputs": [
       "outputs/narration/s04.wav"
     ],
-    "seconds": 5.36
+    "seconds": 5.85
   },
   "s05": {
-    "key": "f4a2299edcfbfb68",
+    "key": "a62ad9b649c7403b",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s05.wav"
     ],
-    "seconds": 6.85
+    "seconds": 5.15
   },
   "s06": {
-    "key": "4d995e4da5a424b2",
+    "key": "ae1a28e430130917",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s06.wav"
     ],
-    "seconds": 11.99
+    "seconds": 3.04
   },
   "s07": {
-    "key": "895379f004bdab32",
+    "key": "e9487065d7040a16",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s07.wav"
     ],
-    "seconds": 5.2
+    "seconds": 4.82
   },
   "s08": {
     "key": "39acab126ef4135b",
@@ -56,11 +60,12 @@
     "seconds": 6.8
   },
   "s09": {
-    "key": "dc7d3ab8e9601ccf",
+    "key": "36352d6089f6e45b",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s09.wav"
     ],
-    "seconds": 11.15
+    "seconds": 5.33
   },
   "s10": {
     "key": "b8282ae525da4af7",

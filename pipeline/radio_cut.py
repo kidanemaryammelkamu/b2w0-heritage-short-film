@@ -10,16 +10,20 @@ Run: python -m pipeline.radio_cut
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 
 from pipeline.narration import LEAD_IN_S, TAIL_S, wav_seconds
 from pipeline.utils import ROOT, Timer, load_storyboard, log_call
+from pipeline.utils.storyboard import STORYBOARD
+
+MIN_SHOT_S = 4.5  # shortest a picture should stay on screen
 
 sys.stdout.reconfigure(encoding="utf-8")
 OUT = ROOT / "outputs" / "radio_cut"
 NARR = ROOT / "outputs" / "narration"
-FINAL_BREATH_S = 3.0  # silence after the last line so the music can rise
+FINAL_BREATH_S = 2.0  # voice-free time after the last line; music keeps rising through the end card
 
 
 def srt_time(t: float) -> str:
@@ -31,6 +35,12 @@ def srt_time(t: float) -> str:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fit", action="store_true",
+                    help="set every shot to its narration length (min MIN_SHOT_S) and write it back to storyboard.json")
+    args = ap.parse_args()
+
     sb = load_storyboard()
     OUT.mkdir(parents=True, exist_ok=True)
     plan, t = [], 0.0
@@ -38,13 +48,28 @@ def main() -> None:
         wav = NARR / f"{shot['id']}.wav"
         speech = wav_seconds(wav) if wav.exists() else 0.0
         need = speech + LEAD_IN_S + TAIL_S + (FINAL_BREATH_S if i == len(sb["shots"]) - 1 else 0)
-        dur = max(shot["duration_s"], round(need, 1))
+        if args.fit:
+            dur = max(MIN_SHOT_S, math.ceil(need * 10) / 10)
+            shot["duration_s"] = dur
+        else:
+            dur = max(shot["duration_s"], round(need, 1))
         plan.append({"id": shot["id"], "start": round(t, 2), "planned_s": shot["duration_s"], "actual_s": dur,
                      "speech_s": round(speech, 2), "wav": wav if speech else None,
                      "subtitle": shot["narration"]["subtitle_en"]})
         t += dur
     end_card = sb["end_card"]["duration_s"]
     total = round(t + end_card, 2)
+    if args.fit:
+        sb["meta"]["target_duration_s"] = min(90, max(60, round(total)))
+        tmp = STORYBOARD.with_suffix(".tmp.json")
+        tmp.write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        try:
+            load_storyboard(tmp)  # validate BEFORE replacing the contract
+        except Exception:
+            tmp.unlink()
+            raise
+        tmp.replace(STORYBOARD)
+        print("storyboard.json: shot durations fitted to narration")
 
     # Subtitles: one cue per shot, shown while that line is spoken.
     cues = []

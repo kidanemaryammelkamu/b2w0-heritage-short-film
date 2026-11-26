@@ -22,6 +22,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 LEAD_IN_S = 0.4  # narration starts this long after the cut
 TAIL_S = 0.6     # minimum breathing room before the next cut
+FALLBACK_TTS_MODEL = "gemini-3.8-flash-lite-tts"  # also lists Amharic in Google's docs
 
 
 def wav_seconds(path) -> float:
@@ -62,13 +63,22 @@ def main() -> None:
                      cache="hit", latency_s=0.0, output=f"outputs/narration/{sid}.wav")
             print(f"  {sid}: cached")
         else:
-            resp = call_model(lambda: tts(text, voice, style, model), stage="narration", provider="gemini",
-                              model=model, item_id=sid, attempts=4, base_delay_s=5.0,
-                              params={"voice": voice, "style": style, "text_chars": len(text)},
-                              output=f"outputs/narration/{sid}.wav", cost_usd_list_equiv=0.0)
+            resp, used = None, None
+            for m in dict.fromkeys([model, FALLBACK_TTS_MODEL]):  # FAILURES.md F-009
+                try:
+                    resp = call_model(lambda: tts(text, voice, style, m), stage="narration", provider="gemini",
+                                      model=m, item_id=sid, attempts=3, base_delay_s=5.0, timeout_s=75,
+                                      params={"voice": voice, "style": style, "text_chars": len(text)},
+                                      output=f"outputs/narration/{sid}.wav", cost_usd_list_equiv=0.0)
+                    used = m
+                    break
+                except Exception as e:
+                    print(f"  {sid}: {m} failed ({type(e).__name__}); trying fallback")
+            if resp is None:
+                raise SystemExit(f"narration: every TTS model failed for {sid}; rerun later (cached lines are kept)")
             out.write_bytes(base64.b64decode(resp.output_audio.data))
-            cache.record(sid, key, [out], seconds=round(wav_seconds(out), 2))
-            print(f"  {sid}: generated ({wav_seconds(out):.1f}s)")
+            cache.record(sid, key, [out], seconds=round(wav_seconds(out), 2), model=used)
+            print(f"  {sid}: generated with {used} ({wav_seconds(out):.1f}s)")
         secs = wav_seconds(out)
         timing[sid] = {"duration_s": round(secs, 2), "shot_s": shot["duration_s"]}
         if secs + LEAD_IN_S + TAIL_S > shot["duration_s"]:

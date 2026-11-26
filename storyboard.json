@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "meta": {
     "title": "The Seventh Climb",
     "logline": "A discouraged boy in ancient Aksum runs from his teacher Abba Gedeon, watches a caterpillar fall six times and succeed on the seventh, and returns to become Saint Yared, father of Ethiopia's sacred chant.",
@@ -7,7 +7,7 @@
     "subtitle_language": "en",
     "audience": "Young Ethiopians aged 16-30, at home and in the diaspora, watching on a phone, who know Saint Yared's name but not this story, and who are struggling with their own studies or work.",
     "intent": "At the end they should feel that failing many times is part of mastery, not proof of weakness, and carry one line with them: remember the seventh try.",
-    "target_duration_s": 76
+    "target_duration_s": 78
   },
   "style": {
     "style_block": "warm hand-painted illustration inspired by traditional Ethiopian manuscript painting, earthy ochre, deep red, indigo and soft gold, flat layered shapes, gentle grain texture, soft natural light, calm reverent mood, no text",
@@ -67,7 +67,7 @@
   "shots": [
     {
       "id": "s01",
-      "duration_s": 6,
+      "duration_s": 8.5,
       "shot_size": "extreme_wide",
       "reason": "Establishes the place and era, ancient Aksum, and names Yared and his teacher so the audience is oriented in one breath.",
       "keyframe": {
@@ -83,14 +83,14 @@
         }
       },
       "narration": {
-        "text": "ከዕለታት አንድ ቀን በአክሱም፣ ያሬድ የተባለ ልጅ ከአጎቱ ከአባ ጌዴዎን ጋር ይማር ነበር።",
-        "subtitle_en": "Long ago in Aksum, a boy named Yared studied under his uncle and teacher, Abba Gedeon.",
-        "source": "gemini+human_edit"
+        "text": "በጥንቷ አክሱም፣ ያሬድ ከአጎቱ ከአባ ጌዴዎን ጋር ይማር ነበር።",
+        "subtitle_en": "In ancient Aksum, Yared studied under his uncle, Abba Gedeon.",
+        "source": "human"
       }
     },
     {
       "id": "s02",
-      "duration_s": 8,
+      "duration_s": 8.3,
       "shot_size": "wide",
       "reason": "Shows the struggle and the flight without showing a face: teacher and pupil as distant silhouettes, then the boy turning away.",
       "keyframe": {
@@ -106,14 +106,14 @@
         }
       },
       "narration": {
-        "text": "ቀናት አለፉ ግን ትምህርቱ ራሱን አልያዘለትም። አፍሮም ከቤት ሸሸ።",
-        "subtitle_en": "Day after day the lessons would not stay with him. Ashamed, Yared ran away.",
-        "source": "gemini"
+        "text": "ቀናት አለፉ፤ ግን ትምህርት አልገባው ስላለ ትምህርቱን አቋርጦ ለመሸሽ ሞከረ።",
+        "subtitle_en": "Days passed, but the lessons would not sink in, so he gave up and tried to run away.",
+        "source": "human"
       }
     },
     {
       "id": "s03",
-      "duration_s": 7,
+      "duration_s": 6.9,
       "shot_size": "wide",
       "reason": "Introduces the great tree, the stage for the whole turning point.",
       "keyframe": {
@@ -136,7 +136,7 @@
     },
     {
       "id": "s04",
-      "duration_s": 7,
+      "duration_s": 6.9,
       "shot_size": "close",
       "reason": "Introduces the true hero of the story, the caterpillar, at the base of the climb.",
       "keyframe": {
@@ -152,14 +152,14 @@
         }
       },
       "narration": {
-        "text": "በዚያም አንዲት ትንሽ ትል የዛፉን ግንድ ስትወጣ አየ።",
-        "subtitle_en": "There he noticed a small caterpillar, climbing the trunk.",
-        "source": "gemini+human_edit"
+        "text": "በዚያም አንዲት ትንሽ ትል ዛፉን ስትወጣ አየ።",
+        "subtitle_en": "There he saw a small caterpillar climbing the tree.",
+        "source": "human"
       }
     },
     {
       "id": "s05",
-      "duration_s": 7,
+      "duration_s": 6.2,
       "shot_size": "extreme_close",
       "reason": "The first fall: the moment the audience recognises their own failure.",
       "keyframe": {
@@ -175,14 +175,14 @@
         }
       },
       "narration": {
-        "text": "ወደቀች። እንደገና ወጣች። መልሳም ወደቀች።",
-        "subtitle_en": "It fell. It climbed again. And it fell again.",
-        "source": "gemini"
+        "text": "ወደቀች፣ እንደገና ወጣች፣ መልሳ ወደቀች።",
+        "subtitle_en": "It fell, climbed again, and fell once more.",
+        "source": "human"
       }
     },
     {
       "id": "s06",
-      "duration_s": 8,
+      "duration_s": 4.5,
       "shot_size": "close",
       "reason": "Compresses repeated failure into one shot so the count builds tension toward six.",
       "keyframe": {
@@ -198,14 +198,14 @@
         }
       },
       "narration": {
-        "text": "ሦስት ጊዜ። አራት። አምስት። ስድስት ጊዜ ወደቀች፤ በስድስቱም ጊዜ እንደገና ጀመረች።",
-        "subtitle_en": "Three times. Four. Five. Six times it fell, and six times it began again.",
-        "source": "gemini+human_edit"
+        "text": "ይህን ስድስት ጊዜ ደጋገመችው።",
+        "subtitle_en": "Six times, it tried and fell.",
+        "source": "human"
       }
     },
     {
       "id": "s07",
-      "duration_s": 7,
+      "duration_s": 5.9,
       "shot_size": "close",
       "reason": "The seventh try succeeds: the emotional peak and the line the film is named after.",
       "keyframe": {
@@ -221,14 +221,14 @@
         }
       },
       "narration": {
-        "text": "በሰባተኛው ሙከራ ግን ጫፉ ላይ ደረሰች።",
-        "subtitle_en": "On the seventh try, it reached the top.",
-        "source": "gemini+human_edit"
+        "text": "በሰባተኛው ሙከራ ግን ተነሥታ ጫፉ ላይ ደረሰች።",
+        "subtitle_en": "But on the seventh try, it rose and reached the top.",
+        "source": "human"
       }
     },
     {
       "id": "s08",
-      "duration_s": 8,
+      "duration_s": 7.8,
       "shot_size": "wide",
       "reason": "Yared's decision: the lesson passes from the caterpillar to the boy, who returns to his teacher, still without a face.",
       "keyframe": {
@@ -251,9 +251,9 @@
     },
     {
       "id": "s09",
-      "duration_s": 9,
+      "duration_s": 6.4,
       "shot_size": "insert",
-      "reason": "Pays off the story: his persistence becomes Zema and its three modes, shown through sacred objects rather than a face.",
+      "reason": "Pays off the story: his persistence becomes Zema, the sacred chant that has outlived the ages, shown through sacred objects rather than a face.",
       "keyframe": {
         "prompt": "an old illuminated parchment manuscript with decorative borders, a kebero drum, a brass tsenatsil sistrum and a wooden prayer staff on a woven mat, candlelight inside a stone church",
         "seed": 1009
@@ -267,14 +267,14 @@
         }
       },
       "narration": {
-        "text": "በጊዜ ሂደትም ለኢትዮጵያ ቅዱስ ዜማን በሦስት ስልቶች ሰጠ፦ ግዕዝ፣ ዕዝል እና አራራይ።",
-        "subtitle_en": "In time, he gave Ethiopia its sacred chant, Zema, in three modes: Ge'ez, Ezel and Araray.",
-        "source": "gemini+human_edit"
+        "text": "ቆይቶም ለኢትዮጵያ ዘመን ተሻጋሪ ዜማን ደረሰ።",
+        "subtitle_en": "In time, he composed for Ethiopia a Zema that has crossed the ages.",
+        "source": "human"
       }
     },
     {
       "id": "s10",
-      "duration_s": 9,
+      "duration_s": 13.9,
       "shot_size": "wide",
       "reason": "Closes the motif, speaks directly to the viewer, then leaves about four seconds of silence for the Zema-inspired theme to rise.",
       "keyframe": {

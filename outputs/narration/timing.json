@@ -1,10 +1,10 @@
 {
   "s01": {
-    "duration_s": 9.45,
+    "duration_s": 7.43,
     "shot_s": 6
   },
   "s02": {
-    "duration_s": 8.62,
+    "duration_s": 7.2,
     "shot_s": 8
   },
   "s03": {
@@ -12,19 +12,19 @@
     "shot_s": 7
   },
   "s04": {
-    "duration_s": 5.36,
+    "duration_s": 5.85,
     "shot_s": 7
   },
   "s05": {
-    "duration_s": 6.85,
+    "duration_s": 5.15,
     "shot_s": 7
   },
   "s06": {
-    "duration_s": 11.99,
+    "duration_s": 3.04,
     "shot_s": 8
   },
   "s07": {
-    "duration_s": 5.2,
+    "duration_s": 4.82,
     "shot_s": 7
   },
   "s08": {
@@ -32,7 +32,7 @@
     "shot_s": 8
   },
   "s09": {
-    "duration_s": 11.15,
+    "duration_s": 5.33,
     "shot_s": 9
   },
   "s10": {

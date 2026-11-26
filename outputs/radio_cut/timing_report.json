@@ -1,83 +1,83 @@
 {
-  "total_s": 99.9,
+  "total_s": 78.3,
   "shots": [
     {
       "id": "s01",
       "start": 0.0,
-      "planned_s": 6,
-      "actual_s": 10.4,
-      "speech_s": 9.45,
-      "subtitle": "Long ago in Aksum, a boy named Yared studied under his uncle and teacher, Abba Gedeon."
+      "planned_s": 8.5,
+      "actual_s": 8.5,
+      "speech_s": 7.43,
+      "subtitle": "In ancient Aksum, Yared studied under his uncle, Abba Gedeon."
     },
     {
       "id": "s02",
-      "start": 10.4,
-      "planned_s": 8,
-      "actual_s": 9.6,
-      "speech_s": 8.62,
-      "subtitle": "Day after day the lessons would not stay with him. Ashamed, Yared ran away."
+      "start": 8.5,
+      "planned_s": 8.3,
+      "actual_s": 8.3,
+      "speech_s": 7.2,
+      "subtitle": "Days passed, but the lessons would not sink in, so he gave up and tried to run away."
     },
     {
       "id": "s03",
-      "start": 20.0,
-      "planned_s": 7,
-      "actual_s": 7,
+      "start": 16.8,
+      "planned_s": 6.9,
+      "actual_s": 6.9,
       "speech_s": 5.9,
       "subtitle": "Tired and discouraged, he sat down to rest beneath a great tree."
     },
     {
       "id": "s04",
-      "start": 27.0,
-      "planned_s": 7,
-      "actual_s": 7,
-      "speech_s": 5.36,
-      "subtitle": "There he noticed a small caterpillar, climbing the trunk."
+      "start": 23.7,
+      "planned_s": 6.9,
+      "actual_s": 6.9,
+      "speech_s": 5.85,
+      "subtitle": "There he saw a small caterpillar climbing the tree."
     },
     {
       "id": "s05",
-      "start": 34.0,
-      "planned_s": 7,
-      "actual_s": 7.8,
-      "speech_s": 6.85,
-      "subtitle": "It fell. It climbed again. And it fell again."
+      "start": 30.6,
+      "planned_s": 6.2,
+      "actual_s": 6.2,
+      "speech_s": 5.15,
+      "subtitle": "It fell, climbed again, and fell once more."
     },
     {
       "id": "s06",
-      "start": 41.8,
-      "planned_s": 8,
-      "actual_s": 13.0,
-      "speech_s": 11.99,
-      "subtitle": "Three times. Four. Five. Six times it fell, and six times it began again."
+      "start": 36.8,
+      "planned_s": 4.5,
+      "actual_s": 4.5,
+      "speech_s": 3.04,
+      "subtitle": "Six times, it tried and fell."
     },
     {
       "id": "s07",
-      "start": 54.8,
-      "planned_s": 7,
-      "actual_s": 7,
-      "speech_s": 5.2,
-      "subtitle": "On the seventh try, it reached the top."
+      "start": 41.3,
+      "planned_s": 5.9,
+      "actual_s": 5.9,
+      "speech_s": 4.82,
+      "subtitle": "But on the seventh try, it rose and reached the top."
     },
     {
       "id": "s08",
-      "start": 61.8,
-      "planned_s": 8,
-      "actual_s": 8,
+      "start": 47.2,
+      "planned_s": 7.8,
+      "actual_s": 7.8,
       "speech_s": 6.8,
       "subtitle": "Yared stood up and went back to Abba Gedeon, ready to begin again."
     },
     {
       "id": "s09",
-      "start": 69.8,
-      "planned_s": 9,
-      "actual_s": 12.2,
-      "speech_s": 11.15,
-      "subtitle": "In time, he gave Ethiopia its sacred chant, Zema, in three modes: Ge'ez, Ezel and Araray."
+      "start": 55.0,
+      "planned_s": 6.4,
+      "actual_s": 6.4,
+      "speech_s": 5.33,
+      "subtitle": "In time, he composed for Ethiopia a Zema that has crossed the ages."
     },
     {
       "id": "s10",
-      "start": 82.0,
-      "planned_s": 9,
-      "actual_s": 14.9,
+      "start": 61.4,
+      "planned_s": 13.9,
+      "actual_s": 13.9,
       "speech_s": 10.9,
       "subtitle": "Since the sixth century, his Zema is chanted tirelessly to this day. When you fall, remember the seventh try."
     }
