@@ -1,85 +1,93 @@
 {
-  "total_s": 78.3,
+  "total_s": 80.2,
   "shots": [
     {
       "id": "s01",
       "start": 0.0,
-      "planned_s": 8.5,
-      "actual_s": 8.5,
-      "speech_s": 7.43,
+      "planned_s": 7.9,
+      "actual_s": 7.9,
+      "speech_s": 6.88,
       "subtitle": "In ancient Aksum, Yared studied under his uncle, Abba Gedeon."
     },
     {
       "id": "s02",
-      "start": 8.5,
-      "planned_s": 8.3,
-      "actual_s": 8.3,
-      "speech_s": 7.2,
+      "start": 7.9,
+      "planned_s": 7.7,
+      "actual_s": 7.7,
+      "speech_s": 6.67,
       "subtitle": "Days passed, but the lessons would not sink in, so he gave up and tried to run away."
     },
     {
       "id": "s03",
-      "start": 16.8,
-      "planned_s": 6.9,
-      "actual_s": 6.9,
-      "speech_s": 5.9,
-      "subtitle": "Tired and discouraged, he sat down to rest beneath a great tree."
+      "start": 15.6,
+      "planned_s": 4.5,
+      "actual_s": 4.5,
+      "speech_s": 0.0,
+      "subtitle": ""
     },
     {
       "id": "s04",
-      "start": 23.7,
-      "planned_s": 6.9,
-      "actual_s": 6.9,
-      "speech_s": 5.85,
+      "start": 20.1,
+      "planned_s": 6.5,
+      "actual_s": 6.5,
+      "speech_s": 5.42,
       "subtitle": "There he saw a small caterpillar climbing the tree."
     },
     {
       "id": "s05",
-      "start": 30.6,
-      "planned_s": 6.2,
-      "actual_s": 6.2,
-      "speech_s": 5.15,
+      "start": 26.6,
+      "planned_s": 5.8,
+      "actual_s": 5.8,
+      "speech_s": 4.77,
       "subtitle": "It fell, climbed again, and fell once more."
     },
     {
       "id": "s06",
-      "start": 36.8,
+      "start": 32.4,
       "planned_s": 4.5,
       "actual_s": 4.5,
-      "speech_s": 3.04,
+      "speech_s": 2.81,
       "subtitle": "Six times, it tried and fell."
     },
     {
       "id": "s07",
-      "start": 41.3,
-      "planned_s": 5.9,
-      "actual_s": 5.9,
-      "speech_s": 4.82,
+      "start": 36.9,
+      "planned_s": 5.5,
+      "actual_s": 5.5,
+      "speech_s": 4.46,
       "subtitle": "But on the seventh try, it rose and reached the top."
     },
     {
       "id": "s08",
-      "start": 47.2,
-      "planned_s": 7.8,
-      "actual_s": 7.8,
-      "speech_s": 6.8,
-      "subtitle": "Yared stood up and went back to Abba Gedeon, ready to begin again."
+      "start": 42.4,
+      "planned_s": 8.6,
+      "actual_s": 8.6,
+      "speech_s": 7.55,
+      "subtitle": "From the caterpillar, Yared learned that even if we fall again and again, we can rise."
     },
     {
       "id": "s09",
-      "start": 55.0,
-      "planned_s": 6.4,
-      "actual_s": 6.4,
-      "speech_s": 5.33,
-      "subtitle": "In time, he composed for Ethiopia a Zema that has crossed the ages."
+      "start": 51.0,
+      "planned_s": 9.2,
+      "actual_s": 9.2,
+      "speech_s": 8.11,
+      "subtitle": "Then Yared rose and returned to Abba Gedeon, ready to begin again."
     },
     {
       "id": "s10",
-      "start": 61.4,
-      "planned_s": 13.9,
-      "actual_s": 13.9,
-      "speech_s": 10.9,
-      "subtitle": "Since the sixth century, his Zema is chanted tirelessly to this day. When you fall, remember the seventh try."
+      "start": 60.2,
+      "planned_s": 8.4,
+      "actual_s": 8.4,
+      "speech_s": 7.38,
+      "subtitle": "He became a fine student, and in time composed for Ethiopia a Zema that has crossed the ages."
+    },
+    {
+      "id": "s11",
+      "start": 68.6,
+      "planned_s": 8.6,
+      "actual_s": 8.6,
+      "speech_s": 5.58,
+      "subtitle": "So when you fall, remember the seventh try."
     }
   ]
 }

@@ -49,15 +49,29 @@
 4. How did the ending make you feel? Which line, if any, will you remember?
 5. Does the voice feel right for this story?
 
-**Results:** TODO_RUN (fill in with each tester's own words, not a summary)
+**Results (3 testers, all replied on 26 Nov).** The director relayed the feedback as a combined summary. Per-tester rows are to be completed from the original messages.
 
-| Tester (first name / relation, age range, where they live) | Q1 | Q2 | Q3 | Q4 | Q5 |
-|---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Tester (first name / relation, age range) | Their words |
+|---|---|
+| Tester 1: TODO (from original message) | |
+| Tester 2: TODO (from original message) | |
+| Tester 3: TODO (from original message) | |
 
-**What I will change because of it:** TODO_RUN
+**What all three said (summary as relayed):**
+- All three **loved the story** and were **surprised and engaged** by it. Nobody reported losing the thread.
+- **Voice:** the speed is good, but *a slight speed increase would make it even better*.
+- **Script flow and message:** **strengthen the lesson from the caterpillar**; show **Yared returning to Abba Gedeon ready to start over and becoming a strong student**; **close with a takeaway for the audience**.
+
+**What changed because of it (storyboard v4 → v5):**
+
+| Feedback | Change | Where |
+|---|---|---|
+| "Strengthen the lesson from the caterpillar" | New shot **s08**: *ያሬድም የሰው ልጅ ደጋግሞ ቢወድቅም መነሳት እንደሚችል ከትል ተማረ።* ("From the caterpillar, Yared learned that even if we fall again and again, we can rise.") over the boy looking up at the caterpillar on the top branch | `shots[7]` |
+| "Show him returning ready to start over" | s09 now begins *በመቀጠልም ያሬድ ተነሥቶ…* (he rose, and returned to Abba Gedeon) | `shots[8]` |
+| "Show him becoming a strong student" | s10 begins *ጎበዝ ተማሪ ሆነ፤* (he became a fine student), and the keyframe now shows a distant figure studying among the instruments | `shots[9]` |
+| "Close with a takeaway" | s11 starts with *ስለዚህ* ("So…"), turning the ending into a direct takeaway: *ስለዚህ እናንተም ስትወድቁ ሰባተኛውን ሙከራ አስታውሱ።* | `shots[10]` |
+| "Slightly faster voice" | `narration_voice.tempo: 1.08` (FFmpeg `atempo`, pitch preserved) instead of regenerating every line, so it is free, uniform, and reversible. See EXPERIMENTS.md. | `narration_voice` |
+| Room for new lines inside 90 s | The director cut *ከስድስተኛው ክፍለ ዘመን ጀምሮ…ይዜማል* from the ending as a deliberate trade, so the takeaway carries the close instead of a date. s03 became a **silent** shot (music only), which also gives a breath after Yared runs away. | `shots[2]`, `shots[10]` |
 
 ## User Test #2: the near-final cut
 

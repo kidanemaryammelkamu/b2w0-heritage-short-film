@@ -47,7 +47,8 @@ def model_chain() -> list[str]:
 
 def main() -> None:
     sb = load_storyboard()
-    todo = {s["id"]: s["narration"]["subtitle_en"] for s in sb["shots"] if not s["narration"]["text"].strip()}
+    todo = {s["id"]: s["narration"]["subtitle_en"] for s in sb["shots"]
+            if not s["narration"]["text"].strip() and s["narration"]["subtitle_en"].strip()}  # both empty = silent shot
     human = {s["id"]: s["narration"]["text"] for s in sb["shots"] if s["narration"]["text"].strip()}
     if not todo:
         print("script: every shot already has narration text; nothing to do.")

@@ -54,7 +54,10 @@ def main() -> None:
     for shot in sb["shots"]:
         sid, text = shot["id"], shot["narration"]["text"].strip()
         out = cache.dir / f"{sid}.wav"
-        if not text:
+        if not text:  # silent shot: drop any stale audio from an earlier version
+            out.unlink(missing_ok=True)
+            cache._data.pop(sid, None)
+            cache.save()
             timing[sid] = {"duration_s": 0.0, "shot_s": shot["duration_s"]}
             continue
         key = input_key({"text": text, "voice": voice, "style": style, "model": model})

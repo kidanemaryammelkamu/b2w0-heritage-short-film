@@ -42,11 +42,13 @@ def main() -> None:
     args = ap.parse_args()
 
     sb = load_storyboard()
+    tempo = sb["narration_voice"].get("tempo", 1.0)
     OUT.mkdir(parents=True, exist_ok=True)
     plan, t = [], 0.0
     for i, shot in enumerate(sb["shots"]):
         wav = NARR / f"{shot['id']}.wav"
-        speech = wav_seconds(wav) if wav.exists() else 0.0
+        voiced = bool(shot["narration"]["text"].strip()) and wav.exists()
+        speech = wav_seconds(wav) / tempo if voiced else 0.0
         need = speech + LEAD_IN_S + TAIL_S + (FINAL_BREATH_S if i == len(sb["shots"]) - 1 else 0)
         if args.fit:
             dur = max(MIN_SHOT_S, math.ceil(need * 10) / 10)
@@ -73,10 +75,12 @@ def main() -> None:
 
     # Subtitles: one cue per shot, shown while that line is spoken.
     cues = []
-    for n, p in enumerate(plan, 1):
+    for p in plan:
+        if not p["subtitle"].strip():
+            continue  # silent shot
         a = p["start"] + LEAD_IN_S
-        cues.append(f"{n}\n{srt_time(a)} --> {srt_time(a + max(p['speech_s'], 1.5))}\n{p['subtitle']}\n")
-    cues.append(f"{len(plan) + 1}\n{srt_time(t)} --> {srt_time(total)}\n" + "\n".join(sb["end_card"]["lines"][:2]) + "\n")
+        cues.append(f"{len(cues) + 1}\n{srt_time(a)} --> {srt_time(a + max(p['speech_s'], 1.5))}\n{p['subtitle']}\n")
+    cues.append(f"{len(cues) + 1}\n{srt_time(t)} --> {srt_time(total)}\n" + "\n".join(sb["end_card"]["lines"][:2]) + "\n")
     (OUT / "radio_cut.srt").write_text("\n".join(cues), encoding="utf-8")
 
     # Audio graph: delay each line to its slot, mix, duck the drone under it, normalise.
@@ -88,7 +92,7 @@ def main() -> None:
              f"+0.03*sin(2*PI*174.61*t))*(0.8+0.2*sin(2*PI*0.08*t))':s=48000:d={total}")
     cmd += ["-f", "lavfi", "-i", drone, "-f", "lavfi", "-i", f"color=black:s=1280x720:r=24:d={total}"]
     n = len(voiced)
-    parts = [f"[{i}]aresample=48000,adelay={int((p['start'] + LEAD_IN_S) * 1000)}:all=1[v{i}]"
+    parts = [f"[{i}]aresample=48000,atempo={tempo},adelay={int((p['start'] + LEAD_IN_S) * 1000)}:all=1[v{i}]"
              for i, p in enumerate(voiced)]
     parts.append("".join(f"[v{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0:duration=longest,"
                  f"apad=whole_dur={total}[voice]")
@@ -107,7 +111,7 @@ def main() -> None:
         proc = subprocess.run(cmd, cwd=OUT, capture_output=True, text=True)  # cwd: avoids Windows path escaping in subtitles=
     status = "ok" if proc.returncode == 0 else "error"
     log_call(stage="radio_cut", provider="local", model="ffmpeg", status=status, latency_s=timer.elapsed,
-             params={"total_s": total, "duck": "threshold=0.02:ratio=6:attack=300:release=1500", "loudnorm": "-14 LUFS"},
+             params={"total_s": total, "tempo": tempo, "duck": "threshold=0.02:ratio=6:attack=300:release=1500", "loudnorm": "-14 LUFS"},
              output="outputs/radio_cut/radio_cut.mp4", error=proc.stderr if status == "error" else None,
              cost_usd_list_equiv=0.0)
     if status == "error":

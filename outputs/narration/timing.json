@@ -1,42 +1,46 @@
 {
   "s01": {
     "duration_s": 7.43,
-    "shot_s": 6
+    "shot_s": 8.5
   },
   "s02": {
     "duration_s": 7.2,
-    "shot_s": 8
+    "shot_s": 8.3
   },
   "s03": {
-    "duration_s": 5.9,
-    "shot_s": 7
+    "duration_s": 0.0,
+    "shot_s": 6.9
   },
   "s04": {
     "duration_s": 5.85,
-    "shot_s": 7
+    "shot_s": 6.9
   },
   "s05": {
     "duration_s": 5.15,
-    "shot_s": 7
+    "shot_s": 6.2
   },
   "s06": {
     "duration_s": 3.04,
-    "shot_s": 8
+    "shot_s": 4.5
   },
   "s07": {
     "duration_s": 4.82,
-    "shot_s": 7
+    "shot_s": 5.9
   },
   "s08": {
-    "duration_s": 6.8,
-    "shot_s": 8
+    "duration_s": 8.15,
+    "shot_s": 6
   },
   "s09": {
-    "duration_s": 5.33,
-    "shot_s": 9
+    "duration_s": 8.76,
+    "shot_s": 7.8
   },
   "s10": {
-    "duration_s": 10.9,
-    "shot_s": 9
+    "duration_s": 7.97,
+    "shot_s": 6.4
+  },
+  "s11": {
+    "duration_s": 6.03,
+    "shot_s": 13.9
   }
 }

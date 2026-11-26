@@ -13,13 +13,6 @@
     ],
     "seconds": 7.2
   },
-  "s03": {
-    "key": "6aef8867c22bfb37",
-    "outputs": [
-      "outputs/narration/s03.wav"
-    ],
-    "seconds": 5.9
-  },
   "s04": {
     "key": "0d8a275d0bb50914",
     "model": "gemini-3.8-flash-tts",
@@ -53,25 +46,35 @@
     "seconds": 4.82
   },
   "s08": {
-    "key": "39acab126ef4135b",
+    "key": "e55fff19df53a9bf",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s08.wav"
     ],
-    "seconds": 6.8
+    "seconds": 8.15
   },
   "s09": {
-    "key": "36352d6089f6e45b",
+    "key": "7a516a292d0a94cd",
     "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s09.wav"
     ],
-    "seconds": 5.33
+    "seconds": 8.76
   },
   "s10": {
-    "key": "b8282ae525da4af7",
+    "key": "edf6a93a04ee564c",
+    "model": "gemini-3.8-flash-lite-tts",
     "outputs": [
       "outputs/narration/s10.wav"
     ],
-    "seconds": 10.9
+    "seconds": 7.97
+  },
+  "s11": {
+    "key": "68a1d97e2a04950d",
+    "model": "gemini-3.8-flash-lite-tts",
+    "outputs": [
+      "outputs/narration/s11.wav"
+    ],
+    "seconds": 6.03
   }
 }

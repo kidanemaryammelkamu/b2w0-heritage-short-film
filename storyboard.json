@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "meta": {
     "title": "The Seventh Climb",
     "logline": "A discouraged boy in ancient Aksum runs from his teacher Abba Gedeon, watches a caterpillar fall six times and succeed on the seventh, and returns to become Saint Yared, father of Ethiopia's sacred chant.",
@@ -7,7 +7,7 @@
     "subtitle_language": "en",
     "audience": "Young Ethiopians aged 16-30, at home and in the diaspora, watching on a phone, who know Saint Yared's name but not this story, and who are struggling with their own studies or work.",
     "intent": "At the end they should feel that failing many times is part of mastery, not proof of weakness, and carry one line with them: remember the seventh try.",
-    "target_duration_s": 78
+    "target_duration_s": 80
   },
   "style": {
     "style_block": "warm hand-painted illustration inspired by traditional Ethiopian manuscript painting, earthy ochre, deep red, indigo and soft gold, flat layered shapes, gentle grain texture, soft natural light, calm reverent mood, no text",
@@ -17,7 +17,8 @@
   },
   "narration_voice": {
     "voice": "Kore",
-    "style_instruction": "calm, warm, unhurried storyteller, gentle pauses, reverent"
+    "style_instruction": "calm, warm, unhurried storyteller, gentle pauses, reverent",
+    "tempo": 1.08
   },
   "music": {
     "caption": "sparse meditative instrumental inspired by Ethiopian Orthodox liturgical music, soft kebero drum pulse, gentle bowed masenqo, distant breathy washint flute, warm ambient drone, slowly rising, no vocals",
@@ -53,12 +54,17 @@
         "note": "the seventh climb succeeds; drum enters"
       },
       {
-        "at_shot": "s09",
+        "at_shot": "s08",
+        "action": "build",
+        "note": "the lesson lands; theme begins to rise"
+      },
+      {
+        "at_shot": "s10",
         "action": "build",
         "note": "Zema is born; music fullest but still ducked under the voice"
       },
       {
-        "at_shot": "s10",
+        "at_shot": "s11",
         "action": "swell",
         "note": "after the last line the duck releases and the Zema-inspired theme rises to full level through the end card, then fades"
       }
@@ -67,7 +73,7 @@
   "shots": [
     {
       "id": "s01",
-      "duration_s": 8.5,
+      "duration_s": 7.9,
       "shot_size": "extreme_wide",
       "reason": "Establishes the place and era, ancient Aksum, and names Yared and his teacher so the audience is oriented in one breath.",
       "keyframe": {
@@ -90,7 +96,7 @@
     },
     {
       "id": "s02",
-      "duration_s": 8.3,
+      "duration_s": 7.7,
       "shot_size": "wide",
       "reason": "Shows the struggle and the flight without showing a face: teacher and pupil as distant silhouettes, then the boy turning away.",
       "keyframe": {
@@ -113,9 +119,9 @@
     },
     {
       "id": "s03",
-      "duration_s": 6.9,
+      "duration_s": 4.5,
       "shot_size": "wide",
-      "reason": "Introduces the great tree, the stage for the whole turning point.",
+      "reason": "A silent breath under the great tree (no narration): sets up 'there' for the next line and gives the viewer a pause after Yared runs away.",
       "keyframe": {
         "prompt": "a huge ancient sycamore fig tree alone on a quiet hillside, a small boy in a white gabi sitting at its roots seen from behind, late afternoon light",
         "seed": 1003
@@ -129,14 +135,14 @@
         }
       },
       "narration": {
-        "text": "ደክሞትና ተስፋ ቆርጦ፣ አንድ ታላቅ ዛፍ ስር አረፈ።",
-        "subtitle_en": "Tired and discouraged, he sat down to rest beneath a great tree.",
-        "source": "gemini"
+        "text": "",
+        "subtitle_en": "",
+        "source": "human"
       }
     },
     {
       "id": "s04",
-      "duration_s": 6.9,
+      "duration_s": 6.5,
       "shot_size": "close",
       "reason": "Introduces the true hero of the story, the caterpillar, at the base of the climb.",
       "keyframe": {
@@ -159,7 +165,7 @@
     },
     {
       "id": "s05",
-      "duration_s": 6.2,
+      "duration_s": 5.8,
       "shot_size": "extreme_close",
       "reason": "The first fall: the moment the audience recognises their own failure.",
       "keyframe": {
@@ -205,7 +211,7 @@
     },
     {
       "id": "s07",
-      "duration_s": 5.9,
+      "duration_s": 5.5,
       "shot_size": "close",
       "reason": "The seventh try succeeds: the emotional peak and the line the film is named after.",
       "keyframe": {
@@ -228,7 +234,30 @@
     },
     {
       "id": "s08",
-      "duration_s": 7.8,
+      "duration_s": 8.6,
+      "shot_size": "wide",
+      "reason": "Makes the lesson explicit, as User Test #1 asked: Yared understands what the caterpillar has just taught him.",
+      "keyframe": {
+        "prompt": "the silhouette of a young boy in a white gabi seen from behind, sitting at the roots of the great sycamore fig tree and looking up at a tiny green caterpillar on the highest branch, warm sunset light",
+        "seed": 1011
+      },
+      "motion": {
+        "mode": "kenburns",
+        "prompt": "slow tilt up from the boy to the branch",
+        "kenburns": {
+          "direction": "pan_up",
+          "strength": 0.12
+        }
+      },
+      "narration": {
+        "text": "ያሬድም የሰው ልጅ ደጋግሞ ቢወድቅም መነሳት እንደሚችል ከትል ተማረ።",
+        "source": "human",
+        "subtitle_en": "From the caterpillar, Yared learned that even if we fall again and again, we can rise."
+      }
+    },
+    {
+      "id": "s09",
+      "duration_s": 9.2,
       "shot_size": "wide",
       "reason": "Yared's decision: the lesson passes from the caterpillar to the boy, who returns to his teacher, still without a face.",
       "keyframe": {
@@ -244,18 +273,18 @@
         }
       },
       "narration": {
-        "text": "ያሬድ ተነሳና እንደገና ለመጀመር ዝግጁ ሆኖ ወደ አባ ጌዴዎን ተመለሰ።",
-        "subtitle_en": "Yared stood up and went back to Abba Gedeon, ready to begin again.",
-        "source": "gemini"
+        "text": "በመቀጠልም ያሬድ ተነሥቶ እንደገና ለመጀመር ዝግጁ ሆኖ ወደ አባ ጌዴዎን ተመለሰ።",
+        "source": "human",
+        "subtitle_en": "Then Yared rose and returned to Abba Gedeon, ready to begin again."
       }
     },
     {
-      "id": "s09",
-      "duration_s": 6.4,
+      "id": "s10",
+      "duration_s": 8.4,
       "shot_size": "insert",
-      "reason": "Pays off the story: his persistence becomes Zema, the sacred chant that has outlived the ages, shown through sacred objects rather than a face.",
+      "reason": "Pays off the story, as User Test #1 asked: he becomes a strong student and then the composer of Zema, shown through sacred objects and a distant figure, never a face.",
       "keyframe": {
-        "prompt": "an old illuminated parchment manuscript with decorative borders, a kebero drum, a brass tsenatsil sistrum and a wooden prayer staff on a woven mat, candlelight inside a stone church",
+        "prompt": "inside a candlelit stone church, a young man in white robes seen from behind and far away, studying an illuminated parchment manuscript, a kebero drum, a brass tsenatsil sistrum and a wooden prayer staff on a woven mat in the foreground",
         "seed": 1009
       },
       "motion": {
@@ -267,16 +296,16 @@
         }
       },
       "narration": {
-        "text": "ቆይቶም ለኢትዮጵያ ዘመን ተሻጋሪ ዜማን ደረሰ።",
-        "subtitle_en": "In time, he composed for Ethiopia a Zema that has crossed the ages.",
-        "source": "human"
+        "text": "ጎበዝ ተማሪ ሆነ፤ ቆይቶም ለኢትዮጵያ ዘመን ተሻጋሪ ዜማን ደረሰ።",
+        "source": "human",
+        "subtitle_en": "He became a fine student, and in time composed for Ethiopia a Zema that has crossed the ages."
       }
     },
     {
-      "id": "s10",
-      "duration_s": 13.9,
+      "id": "s11",
+      "duration_s": 8.6,
       "shot_size": "wide",
-      "reason": "Closes the motif, speaks directly to the viewer, then leaves about four seconds of silence for the Zema-inspired theme to rise.",
+      "reason": "Closes the motif and gives the audience the takeaway testers asked for, then leaves room for the Zema-inspired theme to rise.",
       "keyframe": {
         "prompt": "the same huge ancient sycamore fig tree on a hillside at dusk, a tiny green caterpillar resting on the highest branch, first stars appearing",
         "seed": 1010
@@ -290,9 +319,9 @@
         }
       },
       "narration": {
-        "text": "ከስድስተኛው ክፍለ ዘመን ጀምሮ ዛሬም ሳይሰለች ይዜማል። እናንተም ስትወድቁ፣ ሰባተኛውን ሙከራ አስታውሱ።",
+        "text": "ስለዚህ እናንተም ስትወድቁ ሰባተኛውን ሙከራ አስታውሱ።",
         "source": "human",
-        "subtitle_en": "Since the sixth century, his Zema is chanted tirelessly to this day. When you fall, remember the seventh try."
+        "subtitle_en": "So when you fall, remember the seventh try."
       }
     }
   ],
