@@ -72,3 +72,21 @@ Every entry: what broke, the evidence (lines in `runs.jsonl`, UTC timestamps), w
 - **Evidence (first keyframe pass, kept in `outputs/probe/keyframes_v1/`):** s01 Aksum stelae covered in hieroglyph-like inscriptions (real ones carry carved false doors and windows); s02 Abba Gedeon's face clearly shown (breaks our no-faces rule); s09 a European stone chapel; s10 the tsenatsil drawn as a **chalice**.
 - **What I tried:** described the real objects instead of naming them (false doors, round thatched highland church, U-shaped brass frame with discs), and "seen from behind" for people. s01, s02 and s09 were fixed in one retry. s10 took 3 attempts: attempt 2 still showed a face in profile; attempt 3 put the objects in the foreground and the figure tiny and far away.
 - **Unresolved:** after 3 attempts the tsenatsil is still not a correct sistrum (it looks like a brass ladle with discs). The model appears not to know the instrument. Accepted under the 3-attempts-per-shot rule. The Ken Burns move frames the drum and manuscript. *Lesson: naming culture-specific objects fails; describing their shape works for common ones, not rare ones.*
+
+## F-013 — s04 caterpillar drifted from the golden reference (frog-like head)
+- **Evidence:** seen only when the vertical crop of s04 was rendered full size (`outputs/probe/keyframes_v1/s04_v1_frog_head.jpg`); on the small contact sheet it had looked fine. The head was frog-like and the tail end rounded with a ring line, an awkward silhouette for a reverent film.
+- **Fix:** new seed (1104) and a prompt naming "the same … caterpillar … slender segmented body tapering to a thin tail". The second result matches the reference. Only s04's two clips re-rendered (cache key includes the keyframe bytes). *Lesson: review keyframes at delivery size, not as thumbnails.*
+
+## F-014 — 16:9 assembly ran out of memory
+- **Evidence:** `h264_slice_header_init() failed … Cannot allocate memory`, decode error rate 0.75, on the 16:9 pass. The 9:16 pass had just succeeded (`runs.jsonl` 15:15:59Z).
+- **Cause:** the `concat` *filter* opens all 12 full-HD inputs at once, each with its own multi-threaded H.264 decoder.
+- **Fix:** the concat *demuxer* (reads clips one after another, one decoder). The end card is pre-rendered as a clip with identical codec, size and fps so the demuxer can join it. Both exports then built (127 s each).
+
+## F-015 — ZeroGPU quota exhausted on the ACE-Step Space
+- **Evidence:** `AppError: You have exceeded your ZeroGPU quota (180s requested vs. 179s left). Try again in 23:42:01.` An earlier call (15:16:32Z) was logged `ok` in 2.4 s but produced no file: it returned a status message instead of audio, and the session ended. That was also a logging bug.
+- **Fixes:** (1) added a free Hugging Face token (`HF_TOKEN`, documented in `.env.example`) for a larger quota; (2) quota errors are now `PermanentError` (no pointless retries); (3) a response without audio is now raised inside the call, so it is logged as an error, not `ok`.
+
+## F-016 — Both hosted ACE-Step Spaces unusable; switched to an original score composed in code
+- **Evidence (`runs.jsonl` stage `music`):** `ACE-Step/Ace-Step-v1.5` with the token: `❌ Model not fully initialized. Missing components: ['model', 'vae', 'text_tokenizer', 'text_encoder']` for both `acestep-v15-turbo` and `acestep-v15-xl-turbo`. `ACE-Step/ACE-Step` (v1): `RepositoryNotFoundError` (its weights are gone).
+- **Options weighed at ~19:00 EAT, 5 h before the deadline:** Kaggle notebook with ACE-Step 1.5 (45–60+ min setup, uncertain queue) vs. a deterministic fallback.
+- **Decision:** `pipeline/score_synth.py`, an original score synthesised in plain Python (drone on D/A, washint-like line in D tizita minor pentatonic, kebero-like pulse at 68 bpm from the seventh climb, masenqo-like bowed tone from the lesson) shaped by the same `music.cues`. It is the last link of the chain v1.5 Space → v1 Space → code, so the pipeline always produces a score. The "3 candidates, choose by ear" practice is kept: seeds 11/22/33 give three different melodies. Logged as `status: fallback`, `model: score_synth (code, no AI)`. **Trade-off:** less rich than a diffusion model; fully original, no licence question, reproducible from the seed. ACE-Step remains the first choice in code the moment a Space is healthy.

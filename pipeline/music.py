@@ -15,17 +15,53 @@ from __future__ import annotations
 import os
 import shutil
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-from pipeline.utils import ROOT, StageCache, call_model, input_key, load_storyboard, log_call
+from pipeline.utils import ROOT, PermanentError, StageCache, Timer, call_model, input_key, load_storyboard, log_call
 
 sys.stdout.reconfigure(encoding="utf-8")
 load_dotenv(ROOT / ".env")
 
 SPACE = "ACE-Step/Ace-Step-v1.5"
-MODEL = "acestep-v15-turbo"
+MODEL = "acestep-v15-xl-turbo"  # the only model the Space has loaded ("acestep-v15-turbo" -> "Model not fully initialized")
 STEPS = 8
+
+
+SPACE_V1 = "ACE-Step/ACE-Step"
+_V1 = None
+
+
+def generate_v1(m, seed: int, duration: int, item: str, out):
+    """ACE-Step v1 Space (MIT). It has no BPM/key fields, so tempo and key go into the tags."""
+    global _V1
+    if _V1 is None:
+        from gradio_client import Client
+        _V1 = Client(SPACE_V1, token=os.getenv("HF_TOKEN") or None, verbose=False)
+    tags = f"{m['caption']}, {m['bpm']} bpm, {m['key']}, instrumental"
+
+    def go():
+        try:
+            res = _V1.predict(audio_duration=duration, prompt=tags, lyrics="[instrumental]", infer_step=27,
+                              guidance_scale=15.0, scheduler_type="euler", cfg_type="apg", omega_scale=10.0,
+                              manual_seeds=str(seed), guidance_interval=0.5, guidance_interval_decay=0.0,
+                              min_guidance_scale=3.0, use_erg_tag=True, use_erg_lyric=False, use_erg_diffusion=True,
+                              oss_steps=None, guidance_scale_text=0.0, guidance_scale_lyric=0.0,
+                              audio2audio_enable=False, ref_audio_strength=0.5, ref_audio_input=None,
+                              lora_name_or_path="none", api_name="/__call__")
+        except Exception as e:
+            if "quota" in str(e).lower():
+                raise PermanentError(str(e)) from e
+            raise
+        res = res if isinstance(res, (list, tuple)) else [res]
+        if not res[0]:
+            raise RuntimeError(f"no audio returned: {str(res)[:300]}")
+        return res
+
+    return call_model(go, stage="music", provider="hf-space", model="ace-step-v1", item_id=item, seed=seed,
+                      params={"tags": tags, "duration_s": duration, "infer_step": 27}, attempts=1, timeout_s=600,
+                      output=f"outputs/music/{out.name}", cost_usd_list_equiv=0.0)
 
 
 def film_seconds(sb) -> float:
@@ -66,18 +102,43 @@ def main() -> None:
             param_15=duration, param_16=1, param_30="mp3")
 
         def go():
-            return client.predict(**kwargs, api_name="/generation_wrapper")
+            try:
+                res = client.predict(**kwargs, api_name="/generation_wrapper")
+                if not res[0]:  # the Space reports failures as a status string, not an exception
+                    raise RuntimeError(f"no audio returned; status: {str(res[10])[:300]}")
+                return res
+            except Exception as e:
+                if "quota" in str(e).lower():  # ZeroGPU daily quota: retrying cannot help (FAILURES.md F-015)
+                    raise PermanentError(str(e)) from e
+                raise
 
-        result = call_model(go, stage="music", provider="hf-space", model=MODEL, item_id=item, seed=seed,
-                            params=params, attempts=2, timeout_s=600, base_delay_s=20,
-                            output=f"outputs/music/{out.name}", cost_usd_list_equiv=0.0)
+        try:
+            result = call_model(go, stage="music", provider="hf-space", model=MODEL, item_id=item, seed=seed,
+                                params=params, attempts=1, timeout_s=600,
+                                output=f"outputs/music/{out.name}", cost_usd_list_equiv=0.0)
+            used = MODEL
+        except Exception as e:  # v1.5 Space broken/out of quota (FAILURES.md F-016) -> ACE-Step v1 Space
+            print(f"  {item}: {SPACE} failed ({str(e)[:120]}); falling back to {SPACE_V1}")
+            try:
+                result, used = generate_v1(m, seed, duration, item, out), "ace-step-v1"
+            except Exception as e1:  # both hosted ACE-Step Spaces down -> original score composed in code
+                print(f"  {item}: {SPACE_V1} failed ({str(e1)[:120]}); composing in code (score_synth)")
+                from pipeline.score_synth import compose
+                with Timer() as t:
+                    compose(sb, seed, out, duration)
+                log_call(stage="music", provider="local", model="score_synth (code, no AI)", item_id=item,
+                         seed=seed, status="fallback", latency_s=t.elapsed, params=params,
+                         output=f"outputs/music/{out.name}", cost_usd_list_equiv=0.0,
+                         extra={"reason": "ACE-Step v1.5 Space: model not initialised; v1 Space: RepositoryNotFoundError"})
+                result, used = [str(out)], "score_synth"
         audio = result[0]
         path = audio if isinstance(audio, str) else (audio or {}).get("path") or (audio or {}).get("value")
         if not path:
             raise SystemExit(f"music: Space returned no audio for {item}: {str(result[:12])[:400]}")
-        shutil.copyfile(path, out)
-        cache.record(item, key, [out])
-        print(f"  {item}: generated -> outputs/music/{out.name}")
+        if Path(path).resolve() != out.resolve():
+            shutil.copyfile(path, out)
+        cache.record(item, key, [out], model=used)
+        print(f"  {item}: generated with {used} -> outputs/music/{out.name}")
 
     chosen = m.get("chosen_seed")
     if chosen is not None:

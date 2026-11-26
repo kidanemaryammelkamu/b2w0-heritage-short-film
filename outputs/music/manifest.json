@@ -1,0 +1,23 @@
+{
+  "seed11": {
+    "key": "1a9fcf5d64a3cd39",
+    "model": "score_synth",
+    "outputs": [
+      "outputs/music/candidate_seed11.mp3"
+    ]
+  },
+  "seed22": {
+    "key": "e2cb4739d471c79c",
+    "model": "score_synth",
+    "outputs": [
+      "outputs/music/candidate_seed22.mp3"
+    ]
+  },
+  "seed33": {
+    "key": "8df4c4a064e8be65",
+    "model": "score_synth",
+    "outputs": [
+      "outputs/music/candidate_seed33.mp3"
+    ]
+  }
+}
