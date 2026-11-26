@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 from pipeline.utils import ROOT, call_model
 
 load_dotenv(ROOT / ".env")
+sys.stdout.reconfigure(encoding="utf-8")  # Windows console can't print Amharic otherwise (FAILURES.md F-004)
 OUT = ROOT / "outputs" / "smoke"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -29,13 +30,25 @@ def need(name: str) -> str:
     return val
 
 
+_CLIENT = None
+
+
 def gemini_client():
-    from google import genai
-    return genai.Client(api_key=need("GEMINI_API_KEY"))
+    """One shared client: a temporary client gets garbage-collected and closed mid-request."""
+    global _CLIENT
+    if _CLIENT is None:
+        from google import genai
+        from google.genai import types
+        # Without a timeout a stuck request hangs forever (seen in FAILURES.md F-002).
+        _CLIENT = genai.Client(api_key=need("GEMINI_API_KEY"),
+                               http_options=types.HttpOptions(api_version="v1beta",  # TTS lives in v1beta
+                                                              timeout=90_000))  # milliseconds
+    return _CLIENT
 
 
 def list_models() -> None:
-    for m in gemini_client().models.list():
+    client = gemini_client()
+    for m in client.models.list():
         actions = ",".join(getattr(m, "supported_actions", None) or [])
         print(f"{m.name:55s} {actions}")
 
@@ -50,23 +63,25 @@ def test_gemini_text() -> None:
 
 
 def test_gemini_tts() -> None:
-    from google.genai import types
+    # TTS moved from generate_content(speech_config=...) to the Interactions API (FAILURES.md F-003).
     client, model, voice = gemini_client(), need("GEMINI_TTS_MODEL"), os.getenv("GEMINI_TTS_VOICE", "Kore")
-    text = "Say warmly and calmly: ቡናው ደርሷል።"
-    cfg = types.GenerateContentConfig(
-        response_modalities=["AUDIO"],
-        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
-            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice))),
-    )
+    text, style = "ትንሿ ትል እንደገና ወደ ዛፉ ወጣች።", "calm, warm, unhurried storyteller"
     out = OUT / "tts_smoke.wav"
-    resp = call_model(lambda: client.models.generate_content(model=model, contents=text, config=cfg),
-                      stage="smoke", provider="gemini", model=model, item_id="tts",
-                      params={"voice": voice, "text_chars": len(text)}, output=str(out.relative_to(ROOT)),
-                      cost_usd_list_equiv=0.0)
-    pcm = resp.candidates[0].content.parts[0].inline_data.data  # 24 kHz, 16-bit, mono PCM
-    with wave.open(str(out), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-    print(f"  Gemini TTS OK: {out.relative_to(ROOT)} ({len(pcm) / 48000:.1f}s of audio)")
+    resp = call_model(
+        lambda: client.interactions.create(
+            model=model,
+            input=[{"type": "user_input", "content": [{"type": "text", "text": text,
+                    "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+            response_format={"type": "audio"},
+            generation_config={"speech_config": [{"voice": voice}]},
+        ),
+        stage="smoke", provider="gemini", model=model, item_id="tts",
+        params={"voice": voice, "style": style, "text_chars": len(text)}, output=str(out.relative_to(ROOT)),
+        cost_usd_list_equiv=0.0)
+    out.write_bytes(base64.b64decode(resp.output_audio.data))  # complete 24 kHz mono WAV
+    with wave.open(str(out), "rb") as w:
+        secs = w.getnframes() / w.getframerate()
+    print(f"  Gemini TTS OK: {out.relative_to(ROOT)} ({secs:.1f}s of audio)")
 
 
 def test_cloudflare_image() -> None:
