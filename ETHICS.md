@@ -35,7 +35,7 @@ Because no real person is shown or voiced, no individual consent is required. Th
 | Music (candidates) | `pipeline/score_synth.py`, our own code, no AI | Our own work | Rejected by the director (E-09). |
 | Music (final) | Synthesised D/A drone (FFmpeg `aevalsrc`), our own code | Our own work | Original. |
 | Assembly | FFmpeg | as above | Our own output. |
-| Code | This repository | Written with a coding agent (Claude Code) under the author's direction | |
+| Code | This repository | Written with an AI coding agent under the author's direction | |
 
 ## 4. Labelling plan
 

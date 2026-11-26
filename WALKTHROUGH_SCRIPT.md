@@ -107,4 +107,4 @@ Then save (`Ctrl+S`).
 
 - Do one practice read **without** running the pipeline.
 - If I stumble on a line, pause and say it again. Natural is fine.
-- After recording: tell Claude, don't commit.
+- After recording: don't commit; restore the demo change first.

@@ -5,6 +5,7 @@ Only real, measured values are written here. Nothing is estimated after the fact
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 import uuid
@@ -17,7 +18,10 @@ RUNS_FILE = ROOT / "runs.jsonl"
 _LOCK = threading.Lock()
 
 # One id per pipeline invocation, so a single `make film` run can be filtered out of the log.
-RUN_ID = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
+# pipeline/run.py exports it so every stage subprocess shares the same id.
+RUN_ID = os.environ.get("PIPELINE_RUN_ID") or (
+    datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6])
+os.environ["PIPELINE_RUN_ID"] = RUN_ID
 
 
 def log_call(
