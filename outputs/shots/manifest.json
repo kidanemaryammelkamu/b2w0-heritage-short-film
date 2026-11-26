@@ -1,0 +1,134 @@
+{
+  "horizontal/s01": {
+    "key": "d3e998a93da38aec",
+    "outputs": [
+      "outputs/shots/horizontal/s01.mp4"
+    ]
+  },
+  "horizontal/s02": {
+    "key": "1ad9d5047cfe8924",
+    "outputs": [
+      "outputs/shots/horizontal/s02.mp4"
+    ]
+  },
+  "horizontal/s03": {
+    "key": "37df2556b185cd6a",
+    "outputs": [
+      "outputs/shots/horizontal/s03.mp4"
+    ]
+  },
+  "horizontal/s04": {
+    "key": "fc70b8079782cf53",
+    "outputs": [
+      "outputs/shots/horizontal/s04.mp4"
+    ]
+  },
+  "horizontal/s05": {
+    "key": "898849dd91d3c5f7",
+    "outputs": [
+      "outputs/shots/horizontal/s05.mp4"
+    ]
+  },
+  "horizontal/s06": {
+    "key": "2e1c8fcb92b50de9",
+    "outputs": [
+      "outputs/shots/horizontal/s06.mp4"
+    ]
+  },
+  "horizontal/s07": {
+    "key": "79df826b949976fd",
+    "outputs": [
+      "outputs/shots/horizontal/s07.mp4"
+    ]
+  },
+  "horizontal/s08": {
+    "key": "878a172320409a18",
+    "outputs": [
+      "outputs/shots/horizontal/s08.mp4"
+    ]
+  },
+  "horizontal/s09": {
+    "key": "97702e9517b190cd",
+    "outputs": [
+      "outputs/shots/horizontal/s09.mp4"
+    ]
+  },
+  "horizontal/s10": {
+    "key": "b1078a908efce77b",
+    "outputs": [
+      "outputs/shots/horizontal/s10.mp4"
+    ]
+  },
+  "horizontal/s11": {
+    "key": "bc23e72d34df462b",
+    "outputs": [
+      "outputs/shots/horizontal/s11.mp4"
+    ]
+  },
+  "vertical/s01": {
+    "key": "7e9bca12fb472303",
+    "outputs": [
+      "outputs/shots/vertical/s01.mp4"
+    ]
+  },
+  "vertical/s02": {
+    "key": "65fc8f908be05e8a",
+    "outputs": [
+      "outputs/shots/vertical/s02.mp4"
+    ]
+  },
+  "vertical/s03": {
+    "key": "666cf79a7df1ea54",
+    "outputs": [
+      "outputs/shots/vertical/s03.mp4"
+    ]
+  },
+  "vertical/s04": {
+    "key": "320dd0a38d317b63",
+    "outputs": [
+      "outputs/shots/vertical/s04.mp4"
+    ]
+  },
+  "vertical/s05": {
+    "key": "f5905c7532be86aa",
+    "outputs": [
+      "outputs/shots/vertical/s05.mp4"
+    ]
+  },
+  "vertical/s06": {
+    "key": "fdf0ace5d139d2ce",
+    "outputs": [
+      "outputs/shots/vertical/s06.mp4"
+    ]
+  },
+  "vertical/s07": {
+    "key": "6c5360ff6f7b2e85",
+    "outputs": [
+      "outputs/shots/vertical/s07.mp4"
+    ]
+  },
+  "vertical/s08": {
+    "key": "bccc7d41965a31ef",
+    "outputs": [
+      "outputs/shots/vertical/s08.mp4"
+    ]
+  },
+  "vertical/s09": {
+    "key": "19a25848b25d7b07",
+    "outputs": [
+      "outputs/shots/vertical/s09.mp4"
+    ]
+  },
+  "vertical/s10": {
+    "key": "0d49552bdbc7b8e1",
+    "outputs": [
+      "outputs/shots/vertical/s10.mp4"
+    ]
+  },
+  "vertical/s11": {
+    "key": "1d42fece21765bbe",
+    "outputs": [
+      "outputs/shots/vertical/s11.mp4"
+    ]
+  }
+}

@@ -146,8 +146,8 @@
       "shot_size": "close",
       "reason": "Introduces the true hero of the story, the caterpillar, at the base of the climb.",
       "keyframe": {
-        "prompt": "close-up of a small bright green caterpillar with tiny golden spots at the base of rough brown tree bark, beginning to climb",
-        "seed": 1004,
+        "prompt": "close-up of the same small bright green caterpillar with tiny golden spots and a slender segmented body tapering to a thin tail, at the base of rough brown tree bark, beginning to climb",
+        "seed": 1104,
         "refs": [
           "reference"
         ]

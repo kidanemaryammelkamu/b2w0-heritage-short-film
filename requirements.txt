@@ -2,3 +2,4 @@ jsonschema>=4.21
 python-dotenv>=1.0
 requests>=2.31
 google-genai>=1.0
+gradio_client>=1.3
