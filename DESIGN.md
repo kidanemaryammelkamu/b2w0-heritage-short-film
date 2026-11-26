@@ -73,6 +73,27 @@
 | "Slightly faster voice" | `narration_voice.tempo: 1.08` (FFmpeg `atempo`, pitch preserved) instead of regenerating every line, so it is free, uniform, and reversible. See EXPERIMENTS.md. | `narration_voice` |
 | Room for new lines inside 90 s | The director cut *ከስድስተኛው ክፍለ ዘመን ጀምሮ…ይዜማል* from the ending as a deliberate trade, so the takeaway carries the close instead of a date. s03 became a **silent** shot (music only), which also gives a breath after Yared runs away. | `shots[2]`, `shots[10]` |
 
+## Between the tests: changes made by the director's own review
+
+| Change | Why |
+|---|---|
+| Keyframes for s01, s02, s09, s10 regenerated | Cultural accuracy: inscribed stelae, a visible face on Abba Gedeon, a European chapel, a chalice instead of a tsenatsil (FAILURES.md F-012, EXPERIMENTS.md E-08) |
+| s04 regenerated | Caterpillar drifted from the golden reference when seen at full size (F-013) |
+| Score: all three candidates rejected; minimal drone kept | The director judged the synthesised melodies artificial and distracting under a reverent narration; the drone had already worked in User Test #1 (E-09) |
+| End card wording corrected | After the music stopped being AI-generated, the disclosure "images, music and Amharic narration" became inaccurate; "music" was removed |
+
 ## User Test #2: the near-final cut
 
-TODO_RUN
+**Prototype:** `outputs/final/the_seventh_climb_9x16.mp4` (80.2 s, vertical, burned-in English subtitles, drone ducked under the narration, AI end card), sent individually to the same 3 testers on 26 Nov, ~19:30 EAT.
+
+**Questions asked:** (1) Did the pictures match the story; anything wrong or out of place? (2) Were the subtitles easy to read? (3) Is the voice speed right now? (4) Did the ending land; what will you remember? (5) One thing you would change?
+
+**Results (as relayed by the director):** all three testers **loved it** and were **genuinely surprised by how good it turned out**. The director watched it too and was happy with it. No tester asked for a change to the story, pictures, pacing or voice.
+
+| Tester | Their answers to Q1–Q5 |
+|---|---|
+| Tester 1: TODO (from original message) | |
+| Tester 2: TODO (from original message) | |
+| Tester 3: TODO (from original message) | |
+
+**What changed because of it:** nothing in the film. The changes testers asked for in User Test #1 (stronger caterpillar lesson, the return to Abba Gedeon, becoming a strong student, a closing takeaway, a slightly faster voice) were all in this cut, and nobody raised a new problem. This is read as confirmation that the v5 changes worked, not as proof the film can't improve: three friendly testers are a small, warm sample.
