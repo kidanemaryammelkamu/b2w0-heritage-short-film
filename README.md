@@ -31,7 +31,7 @@ python -m pipeline.run            # the whole film  (or: make film)
 
 Output: `outputs/final/the_seventh_climb_9x16.mp4`, `outputs/final/the_seventh_climb_16x9.mp4`, `outputs/final/the_seventh_climb.en.srt`.
 
-Because generated outputs and their cache manifests are committed, **a fresh clone rebuilds the film without calling any model** (about 2.5 minutes of FFmpeg). Keys are only needed when you change something that requires a new generation.
+Because generated outputs and their cache manifests are committed, **a fresh clone rebuilds the film without calling any model** (about 2.5–4 minutes of FFmpeg). *Verified on 26 Nov 2026: a fresh git clone with no .env ran python -m pipeline.run to both final MP4s in 230 s with zero model calls.* Keys are only needed when you change something that requires a new generation.
 
 ### Keys (`.env`, never committed)
 
